@@ -15,7 +15,7 @@ public class GameStart : MonoBehaviour
         objective.ResetRuntime();
         respawn.RespawnPoint = startPoint;
         if (saveSystem.TryLoad(slot))
-            Toast.Show("Игра загружена");
+            Toast.Show("Game loaded");
     }
 
     public void NewGame()

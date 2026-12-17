@@ -7,7 +7,7 @@ public class Pickup : MonoBehaviour, IInteractable, ISaveable
     [SerializeField] private SoundData pickupSound;
     private bool taken;
 
-    public string GetPrompt(GameObject actor) => $"Поднять: {item.displayName}";
+    public string GetPrompt(GameObject actor) => $"Pick up: {item.displayName}";
     public bool CanInteract(GameObject actor) => !taken;
 
     public void Interact(GameObject actor)

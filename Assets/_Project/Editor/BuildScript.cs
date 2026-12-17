@@ -36,8 +36,8 @@ public static class BuildScript
         BuildReport report = BuildPipeline.BuildPlayer(options);
         BuildSummary summary = report.summary;
         Debug.Log($"{target}: {summary.result}, " +
-                  $"{summary.totalSize / (1024 * 1024)} МБ, " +
-                  $"{summary.totalTime.TotalSeconds:F0} с");
+                  $"{summary.totalSize / (1024 * 1024)} MB, " +
+                  $"{summary.totalTime.TotalSeconds:F0} s");
 
         // На сервере сборки ошибка должна вернуть ненулевой код
         if (Application.isBatchMode && summary.result != BuildResult.Succeeded)

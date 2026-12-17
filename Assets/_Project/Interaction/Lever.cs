@@ -7,7 +7,7 @@ public class Lever : MonoBehaviour, IInteractable, ISaveable
     [SerializeField] private UnityEvent onPulled;
     private bool pulled;
 
-    public string GetPrompt(GameObject actor) => "Потянуть";
+    public string GetPrompt(GameObject actor) => "Pull";
     public bool CanInteract(GameObject actor) => !pulled;
 
     public void Interact(GameObject actor)

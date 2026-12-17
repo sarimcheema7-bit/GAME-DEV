@@ -27,3 +27,6 @@
 *.aab
 crashlytics-buildid.txt
 sysinfo.txt
+# MCP screenshots
+/[Aa]ssets/[Ss]creenshots/
+/[Aa]ssets/[Ss]creenshots.meta

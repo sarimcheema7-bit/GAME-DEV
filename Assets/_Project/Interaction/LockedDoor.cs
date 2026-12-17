@@ -8,7 +8,7 @@ public class LockedDoor : MonoBehaviour, IInteractable, ISaveable
     private bool open;
 
     public string GetPrompt(GameObject actor) =>
-        HasKey(actor) ? "Открыть" : $"Нужен: {requiredKey.displayName}";
+        HasKey(actor) ? "Open" : $"Requires: {requiredKey.displayName}";
 
     public bool CanInteract(GameObject actor) => !open;
 

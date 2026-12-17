@@ -33,7 +33,7 @@ public class SaveSystem : MonoBehaviour
         };
 
         foreach (var entity in FindObjectsByType<SaveableId>(
-                     FindObjectsInactive.Include, FindObjectsSortMode.None))
+                     FindObjectsInactive.Include))
         {
             foreach (var saveable in entity.GetComponents<ISaveable>())
             {
@@ -59,7 +59,7 @@ public class SaveSystem : MonoBehaviour
         foreach (var e in data.entries) lookup[e.id] = e.json;
 
         foreach (var entity in FindObjectsByType<SaveableId>(
-                     FindObjectsInactive.Include, FindObjectsSortMode.None))
+                     FindObjectsInactive.Include))
         {
             foreach (var saveable in entity.GetComponents<ISaveable>())
             {

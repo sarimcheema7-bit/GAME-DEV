@@ -11,7 +11,7 @@ public static class SaveIdValidator
         int fixedCount = 0;
 
         foreach (var entity in Object.FindObjectsByType<SaveableId>(
-                     FindObjectsInactive.Include, FindObjectsSortMode.None))
+                     FindObjectsInactive.Include))
         {
             var so = new SerializedObject(entity);
             SerializedProperty id = so.FindProperty("id");

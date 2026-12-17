@@ -8,7 +8,7 @@ public class BossArena : MonoBehaviour
     [SerializeField] private CanvasGroup bossBar;
     [SerializeField] private Health bossHealth;
     [SerializeField] private Health playerHealth;
-    [SerializeField] private string bossName = "Страж руин";
+    [SerializeField] private string bossName = "THE HOLLOW KING";
     private bool started;
     private Vector3 home;
     private Quaternion homeRotation;
@@ -50,6 +50,6 @@ public class BossArena : MonoBehaviour
     {
         bossBar.alpha = 0f;
         CombatMusic.Engaged.Remove(this);
-        Toast.Show("Страж повержен. Руины свободны!");
+        Toast.Show("The Hollow King has fallen. Time flows again!");
     }
 }

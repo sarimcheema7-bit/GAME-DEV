@@ -18,23 +18,34 @@ public class PlayerMotor : MonoBehaviour
     [SerializeField] private float jumpHeight = 1.1f;
     [SerializeField] private float gravity = -25f;
 
-    [Header("Перекат")]
-    [SerializeField] private float dodgeSpeed = 11f;
-    [SerializeField] private float dodgeDuration = 0.45f;
-    [SerializeField] private float invulnerableTime = 0.3f;
-    [SerializeField] private float dodgeCooldown = 0.2f;
+    [Header("Рывок (ChronoBlade dash, replaces the roll)")]
+    [Tooltip("Distance covered by one dash, m")]
+    [SerializeField] private float dashDistance = 5f;
+    [Tooltip("Dash duration, s")]
+    [SerializeField] private float dashDuration = 0.15f;
+    [Tooltip("I-frames from the dash start, s")]
+    [SerializeField] private float dashInvulnerableTime = 0.2f;
+    [Tooltip("Dash charges")]
+    [SerializeField] private int dashCharges = 2;
+    [Tooltip("Time to refill one charge, s")]
+    [SerializeField] private float dashRecharge = 0.6f;
 
     private CharacterController controller;
     private Vector3 planarVelocity;
     private float verticalVelocity;
     private Vector3 dodgeDirection;
-    private float dodgeTimer, cooldownTimer;
+    private float dodgeTimer, invulnerableTimer, dashTravelled;
 
     public bool CanMove { get; set; } = true;
     public bool IsGrounded => controller.isGrounded;
     public bool IsDodging => dodgeTimer > 0f;
     public float PlanarSpeed => planarVelocity.magnitude;
     public float VerticalSpeed => verticalVelocity;
+    public DashCharges Charges { get; private set; }
+    public float DashDuration => dashDuration;
+    public float LastDashTime { get; private set; } = -100f;
+    public Vector3 DashDirection => dodgeDirection;
+    public float BaseDashRecharge => dashRecharge;
 
     public event Action Jumped;
     public event Action Dodged;
@@ -43,6 +54,7 @@ public class PlayerMotor : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         if (cameraTransform == null) cameraTransform = Camera.main.transform;
+        Charges = new DashCharges(dashCharges, dashRecharge);
     }
 
     void OnEnable()
@@ -60,9 +72,11 @@ public class PlayerMotor : MonoBehaviour
     void Update()
     {
         float dt = Time.deltaTime;
-        cooldownTimer -= dt;
+        Charges.Tick(dt);
+        UpdateInvulnerability(dt);
 
-        if (IsDodging) UpdateDodge(dt);
+        bool dashing = IsDodging;
+        if (dashing) UpdateDodge(dt);
         else UpdateWalk(dt);
 
         if (controller.isGrounded && verticalVelocity < 0f)
@@ -70,6 +84,9 @@ public class PlayerMotor : MonoBehaviour
         verticalVelocity += gravity * dt;
 
         controller.Move((planarVelocity + Vector3.up * verticalVelocity) * dt);
+
+        if (dashing && !IsDodging)
+            planarVelocity = dodgeDirection * moveSpeed;   // keep some momentum
     }
 
     private void UpdateWalk(float dt)
@@ -86,17 +103,24 @@ public class PlayerMotor : MonoBehaviour
                                              acceleration * dt);
     }
 
+    // Distance-exact: the last step covers only what is left, so the dash
+    // is always dashDistance long whatever the frame rate
     private void UpdateDodge(float dt)
     {
         dodgeTimer -= dt;
-        planarVelocity = dodgeDirection * dodgeSpeed;
-        bool invulnerable = dodgeTimer > dodgeDuration - invulnerableTime;
-        health.Invulnerable = invulnerable && dodgeTimer > 0f;
-        if (dodgeTimer <= 0f)
-        {
-            health.Invulnerable = false;
-            planarVelocity = dodgeDirection * moveSpeed;
-        }
+        float step = Mathf.Min(dashDistance / dashDuration * dt,
+                               dashDistance - dashTravelled);
+        dashTravelled += step;
+        planarVelocity = dt > 0f ? dodgeDirection * (step / dt) : Vector3.zero;
+        if (dashTravelled >= dashDistance - 0.001f) dodgeTimer = 0f;
+    }
+
+    // I-frames can outlast the dash itself by a few frames: forgiving timing
+    private void UpdateInvulnerability(float dt)
+    {
+        if (invulnerableTimer <= 0f) return;
+        invulnerableTimer -= dt;
+        if (invulnerableTimer <= 0f) health.Invulnerable = false;
     }
 
     private void TryJump()
@@ -108,15 +132,18 @@ public class PlayerMotor : MonoBehaviour
 
     private void TryDodge()
     {
-        if (!CanMove || !controller.isGrounded || IsDodging) return;
-        if (cooldownTimer > 0f) return;
+        if (!CanMove || IsDodging || !health.IsAlive) return;
+        if (!Charges.TryConsume()) return;
 
         Vector3 dir = CameraRelative(input.Move);
         dodgeDirection = dir.sqrMagnitude > 0.01f ? dir.normalized
                                                   : transform.forward;
         transform.rotation = Quaternion.LookRotation(dodgeDirection);
-        dodgeTimer = dodgeDuration;
-        cooldownTimer = dodgeDuration + dodgeCooldown;
+        dodgeTimer = dashDuration;
+        dashTravelled = 0f;
+        invulnerableTimer = dashInvulnerableTime;
+        health.Invulnerable = true;
+        LastDashTime = Time.time;
         Dodged?.Invoke();
     }
 

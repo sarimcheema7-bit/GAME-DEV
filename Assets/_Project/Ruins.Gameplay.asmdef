@@ -1,1 +1,1 @@
-{ "name": "Ruins.Gameplay", "references": ["Ruins.Core", "Unity.InputSystem", "Unity.Cinemachine"], "autoReferenced": true }
+{ "name": "Ruins.Gameplay", "references": ["Ruins.Core", "Unity.InputSystem", "Unity.Cinemachine", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.TextMeshPro", "UnityEngine.UI"], "autoReferenced": true }

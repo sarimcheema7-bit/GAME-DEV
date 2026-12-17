@@ -26,6 +26,7 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private SoundData swingSound;
 
     private readonly Collider[] hits = new Collider[16];
+    private IHitModifier[] modifiers;   // стихии, улучшения
     private readonly HashSet<IDamageable> hitThisSwing = new();
     private int comboIndex;
     private bool attacking, comboWindow, hitboxActive;
@@ -33,6 +34,10 @@ public class PlayerCombat : MonoBehaviour
 
     public event System.Action<IDamageable, Vector3> HitLanded;
     public bool IsFinisher => comboIndex == comboDamage.Length - 1;
+    public int ComboIndex => comboIndex;
+    public LayerMask Hittable => hittable;
+
+    void Awake() => modifiers = GetComponents<IHitModifier>();
 
     void OnEnable() => input.AttackPressed += BufferAttack;
     void OnDisable() => input.AttackPressed -= BufferAttack;
@@ -93,7 +98,10 @@ public class PlayerCombat : MonoBehaviour
             if (!hits[i].TryGetComponent(out IDamageable target)) continue;
             if (!hitThisSwing.Add(target)) continue;   // один раз за взмах
             Vector3 point = hits[i].ClosestPoint(hitPoint.position);
-            target.TakeDamage(comboDamage[comboIndex], point);
+            float damage = comboDamage[comboIndex];
+            foreach (var m in modifiers)
+                damage = m.ModifyDamage(hits[i].gameObject, damage);
+            target.TakeDamage(damage, point);
             HitLanded?.Invoke(target, point);
         }
     }

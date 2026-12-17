@@ -3,7 +3,7 @@ using UnityEngine.AI;
 
 // «Мозг» врага из главы 24, доработанный для «Руин»: удар — анимацией,
 // жетоны атаки, ожидание очереди на дистанции, боевая музыка
-[RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(NavMeshAgent), typeof(EnemyClock))]
 public class EnemyBrain : MonoBehaviour
 {
     private static readonly int AttackId = Animator.StringToHash("Attack");
@@ -19,10 +19,15 @@ public class EnemyBrain : MonoBehaviour
     [SerializeField] private float searchDuration = 5f;
     [SerializeField] private float patrolSpeed = 1.5f, chaseSpeed = 3.2f;
 
+    public float AttackRange => attackRange;
+    public bool IsAttacking => fsm.Current == attackState;
+    public bool SeesPlayer => seesPlayer;
+
     private NavMeshAgent agent;
+    private EnemyClock clock;   // локальное время: замедление, заморозка, bullet-time
     private Transform player;
     private StateMachine fsm;
-    private IState patrol;
+    private IState patrol, attackState;
     private Vector3 lastSeen, home;
     private float searchTimer, attackTimer;
     private int waypoint;
@@ -31,19 +36,20 @@ public class EnemyBrain : MonoBehaviour
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        clock = GetComponent<EnemyClock>();
         player = playerHealth.transform;
         home = transform.position;
 
         patrol = new FuncState(
-            enter: () => { Disengage(); agent.speed = patrolSpeed;
+            enter: () => { Disengage(); clock.BaseMoveSpeed = patrolSpeed;
                            GoToWaypoint(); },
             tick: _ => { if (Arrived()) NextWaypoint(); });
 
         var chase = new FuncState(
-            enter: () => { Engage(); agent.speed = chaseSpeed; },
-            tick: _ => ChaseTick());
+            enter: () => { Engage(); clock.BaseMoveSpeed = chaseSpeed; },
+            tick: dt => ChaseTick(dt));
 
-        var attack = new FuncState(
+        var attack = attackState = new FuncState(
             enter: () => { agent.ResetPath(); attackTimer = 0.3f; },
             tick: dt => AttackTick(dt),
             exit: () => tokens.Release(this));
@@ -54,7 +60,7 @@ public class EnemyBrain : MonoBehaviour
             tick: dt => searchTimer -= dt);
 
         var returnHome = new FuncState(
-            enter: () => { agent.speed = patrolSpeed; GoToWaypoint(); });
+            enter: () => { clock.BaseMoveSpeed = patrolSpeed; GoToWaypoint(); });
 
         fsm = new StateMachine();
         fsm.AddTransition(patrol, chase, () => seesPlayer);
@@ -81,7 +87,8 @@ public class EnemyBrain : MonoBehaviour
     {
         seesPlayer = playerHealth.IsAlive && vision.CanSee(player);
         if (seesPlayer) lastSeen = player.position;
-        fsm.Tick(Time.deltaTime);
+        if (clock.Scale <= 0f) return;   // заморожен или время остановлено
+        fsm.Tick(clock.DeltaTime);
     }
 
     void OnDisable()
@@ -90,11 +97,11 @@ public class EnemyBrain : MonoBehaviour
         Disengage();
     }
 
-    private void ChaseTick()
+    private void ChaseTick(float dt)
     {
         // Пока жетон у других — держим дистанцию и ждём очереди
         bool waiting = InRange(holdDistance) && !tokens.TryAcquire(this);
-        if (waiting) { agent.ResetPath(); FacePlayer(Time.deltaTime); }
+        if (waiting) { agent.ResetPath(); FacePlayer(dt); }
         else agent.SetDestination(lastSeen);
     }
 

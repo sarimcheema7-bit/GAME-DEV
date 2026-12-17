@@ -32,6 +32,7 @@ public class EnemyHitReaction : MonoBehaviour
 
     private void OnDamaged(float amount, Vector3 point)
     {
+        if (health.LastDamageWasTick) return;   // горение: без реакции на каждый тик
         animator.SetTrigger(HitId);
         flash.Flash();
         SoundPlayer.Instance.Play(hitSound, point);

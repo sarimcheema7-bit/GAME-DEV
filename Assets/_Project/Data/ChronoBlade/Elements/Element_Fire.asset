@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8748dfd7482ed4f419c33543b0e9e012, type: 3}
+  m_Name: Element_Fire
+  m_EditorClassIdentifier: Ruins.Gameplay::ElementDefinition
+  element: 1
+  displayName: Fire
+  color: {r: 1, g: 0.41568628, b: 0, a: 1}
+  neonMaterial: {fileID: 2100000, guid: faa6cb9ca8fe7694f9dc7ae331e2fd62, type: 2}
+  hitVfx: {fileID: 1315217887678319727, guid: e9d42c519dea24a27b19a7e7954a07ee, type: 3}
+  hitSound: {fileID: 11400000, guid: ec71ca836899fc442bef0f59aa880dbf, type: 2}
+  burnDps: 4
+  burnDuration: 3
+  slowPercent: 0.4
+  slowDuration: 2
+  freezeHits: 3
+  freezeWindow: 3
+  freezeDuration: 1.2
+  chainCount: 2
+  chainRadius: 6
+  chainDamage: 0.5

@@ -30,8 +30,11 @@ public class BossController : MonoBehaviour
     public event System.Action<int> PhaseChanged;
     public event System.Action<bool> VulnerabilityChanged;
 
-    private float busyTimer, vulnerableUntil;
+    private float busyTimer, vulnerableTimer;
     private BossAttack last;
+    private EnemyClock clock;   // замедление и bullet-time
+
+    void Awake() => clock = GetComponent<EnemyClock>();
 
     void Start()
     {
@@ -50,8 +53,11 @@ public class BossController : MonoBehaviour
     void Update()
     {
         if (!health.IsAlive) return;
-        if (IsVulnerable && Time.time > vulnerableUntil) SetVulnerable(false);
-        busyTimer -= Time.deltaTime;
+        float dt = clock.DeltaTime;
+        if (clock.Scale <= 0f) return;
+        vulnerableTimer -= dt;
+        if (IsVulnerable && vulnerableTimer <= 0f) SetVulnerable(false);
+        busyTimer -= dt;
         if (busyTimer > 0f) return;
 
         float distance = Vector3.Distance(transform.position, player.position);
@@ -76,7 +82,7 @@ public class BossController : MonoBehaviour
     {
         if (last == null || !health.IsAlive) return;
         float speed = Phase == 2 ? phase2SpeedUp : 1f;
-        vulnerableUntil = Time.time + last.recovery / speed;
+        vulnerableTimer = last.recovery / speed;
         SetVulnerable(true);
     }
 
@@ -106,7 +112,7 @@ public class BossController : MonoBehaviour
             Phase = 2;
             SetVulnerable(false);
             animator.SetTrigger("Roar");
-            animator.speed = phase2SpeedUp;   // всё быстрее
+            clock.BaseAnimatorSpeed = phase2SpeedUp;   // всё быстрее
             busyTimer = 2f;                    // пауза на смену фазы
             health.Invulnerable = true;
             Invoke(nameof(EndPhaseTransition), 2f);
@@ -122,11 +128,12 @@ public class BossController : MonoBehaviour
         CancelInvoke();
         SetVulnerable(false);
         Phase = 1;
-        animator.speed = 1f;
+        clock.BaseAnimatorSpeed = 1f;
         busyTimer = 0f;
         last = null;
         health.Invulnerable = false;
         health.ResetFull();
+        PhaseChanged?.Invoke(Phase);
     }
 
     private void FacePlayer()

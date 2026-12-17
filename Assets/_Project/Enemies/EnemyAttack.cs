@@ -14,15 +14,25 @@ public class EnemyAttack : MonoBehaviour
     private readonly Collider[] hits = new Collider[8];
     private readonly HashSet<IDamageable> hitThisSwing = new();
     private bool active;
-    private float activeUntil;
+    private float activeTimer;
+    private EnemyClock clock;
+
+    public float Damage { get => damage; set => damage = value; }   // сложность, волны
+    public bool IsActive => active;
+    public Vector3 HitPosition => hitPoint.position;
+    public float HitRadius => hitRadius;
+    public event System.Action SwingStarted;
+
+    void Awake() => clock = GetComponent<EnemyClock>();
 
     // --- события анимации ---
     public void AttackStart()
     {
         hitThisSwing.Clear();
         SetActive(true);
-        activeUntil = Time.time + 0.6f;   // если удар прервали
+        activeTimer = 0.6f;   // если удар прервали
         SoundPlayer.Instance.Play(swingSound, hitPoint.position);
+        SwingStarted?.Invoke();
     }
 
     public void AttackEnd() => SetActive(false);
@@ -36,7 +46,8 @@ public class EnemyAttack : MonoBehaviour
     void Update()
     {
         if (!active) return;
-        if (Time.time > activeUntil) { SetActive(false); return; }
+        activeTimer -= clock != null ? clock.DeltaTime : Time.deltaTime;
+        if (activeTimer <= 0f) { SetActive(false); return; }
         int n = Physics.OverlapSphereNonAlloc(hitPoint.position, hitRadius,
             hits, hittable, QueryTriggerInteraction.Collide);
         for (int i = 0; i < n; i++)

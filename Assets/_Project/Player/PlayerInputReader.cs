@@ -11,8 +11,11 @@ public class PlayerInputReader : MonoBehaviour
     public event Action AttackPressed;
     public event Action DodgePressed;
     public event Action InteractPressed;
+    public event Action<int> StancePressed;   // 0 fire, 1 ice, 2 lightning
+    public event Action RewindPressed;
 
-    private InputAction move, sprint, jump, attack, dodge, interact;
+    private InputAction move, sprint, jump, attack, dodge, interact, rewind;
+    private InputAction[] stances;
 
     void Awake()
     {
@@ -23,6 +26,10 @@ public class PlayerInputReader : MonoBehaviour
         attack = a.FindAction("Player/Attack");
         dodge = a.FindAction("Player/Dodge");
         interact = a.FindAction("Player/Interact");
+        rewind = a.FindAction("Player/Rewind");
+        stances = new[] { a.FindAction("Player/StanceFire"),
+                          a.FindAction("Player/StanceIce"),
+                          a.FindAction("Player/StanceLightning") };
     }
 
     void Update()
@@ -33,5 +40,8 @@ public class PlayerInputReader : MonoBehaviour
         if (attack.WasPressedThisFrame()) AttackPressed?.Invoke();
         if (dodge.WasPressedThisFrame()) DodgePressed?.Invoke();
         if (interact.WasPressedThisFrame()) InteractPressed?.Invoke();
+        if (rewind.WasPressedThisFrame()) RewindPressed?.Invoke();
+        for (int i = 0; i < stances.Length; i++)
+            if (stances[i].WasPressedThisFrame()) StancePressed?.Invoke(i);
     }
 }

@@ -18,6 +18,9 @@ public class CombatFeedback : MonoBehaviour
     [Header("Урон по герою")]
     [SerializeField] private SoundData hurtSound;
 
+    // Colour of the hit sparks (the current elemental stance); null = prefab colours
+    public Color? HitTint { get; set; }
+
     void OnEnable()
     {
         combat.HitLanded += OnHitLanded;
@@ -41,14 +44,14 @@ public class CombatFeedback : MonoBehaviour
         }
         else if (scale > 1f || combat.IsFinisher) // сильный удар
         {
-            Spawn(heavyVfx, point);
+            Spawn(heavyVfx, point, HitTint);
             SoundPlayer.Instance.Play(heavySound, point);
             HitStop.Instance.Freeze(0.1f);
             impulse.GenerateImpulse(0.6f);
         }
         else
         {
-            Spawn(hitVfx, point);                // звук даёт сама цель
+            Spawn(hitVfx, point, HitTint);       // звук даёт сама цель
             HitStop.Instance.Freeze(0.05f);
             impulse.GenerateImpulse(0.25f);
         }
@@ -62,9 +65,10 @@ public class CombatFeedback : MonoBehaviour
         impulse.GenerateImpulse(0.8f);
     }
 
-    private static void Spawn(GameObject prefab, Vector3 point)
+    private static void Spawn(GameObject prefab, Vector3 point,
+                              Color? tint = null)
     {
         if (prefab != null)
-            Destroy(Instantiate(prefab, point, Quaternion.identity), 2f);
+            VfxPool.Spawn(prefab, point, Quaternion.identity, 2f, tint);
     }
 }

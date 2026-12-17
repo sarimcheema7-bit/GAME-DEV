@@ -701,6 +701,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 107013026966556248}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4395414477283423344}
     - targetCorrespondingSourceObject: {fileID: -2922051811116512275, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3789987380647089566}
@@ -1166,6 +1169,35 @@ MonoBehaviour:
   spawnInterval: 0.04
   fadeTime: 0.3
   whoosh: {fileID: 11400000, guid: e69dc30cb16e26748b7f4098f92d5a59, type: 2}
+--- !u!114 &4395414477283423344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7074724306158417000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f14a4e3ecdb39c74b84313905b3245fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ruins.Gameplay::PlayerElements
+  input: {fileID: 9100121150374818488}
+  combat: {fileID: 2784720911369637062}
+  feedback: {fileID: 3698809396569274142}
+  blade: {fileID: 3789987380647089566}
+  stances:
+  - {fileID: 11400000, guid: 017aabc3373d379429f28ada7d0b28b9, type: 2}
+  - {fileID: 11400000, guid: de63d9a52a134874fa919e095d8f9475, type: 2}
+  - {fileID: 11400000, guid: 88b99b9b7c60eed449ac7f778a4d893e, type: 2}
+  unlocked: 010101y
+  neutralColor: {r: 0, g: 0.9, b: 1, a: 1}
+  switchCooldown: 0.4
+  weakMultiplier: 1.5
+  resistMultiplier: 0.5
+  stanceRingVfx: {fileID: 6373775606007927144, guid: 9dd1d67cf48418344b1d40479f988c3c, type: 3}
+  switchSound: {fileID: 11400000, guid: 016cd9f6767828749890522136b4d3f7, type: 2}
+  boltMaterial: {fileID: 2100000, guid: cdd74b9f4c19ebc4aa09b415ac825dff, type: 2}
+  animator: {fileID: 4361350297710755654}
 --- !u!4 &7594662067371814610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}

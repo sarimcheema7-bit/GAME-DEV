@@ -1,0 +1,56 @@
+/* ChronoBlade neon theme for UI Toolkit screens */
+.screen {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(4, 2, 16, 0.55);
+    -unity-font: url("project://database/Assets/_Project/Fonts/Inter.ttf");
+}
+.title-block { align-items: center; margin-bottom: 48px; }
+.title {
+    font-size: 112px;
+    -unity-font-style: bold;
+    color: rgb(0, 229, 255);
+    letter-spacing: 18px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(0, 229, 255, 0.5);
+}
+.subtitle { font-size: 40px; color: rgb(255, 43, 214); letter-spacing: 26px; margin-top: -8px; }
+.menu { align-items: stretch; width: 460px; }
+.neon-button {
+    height: 64px;
+    margin: 7px 0;
+    font-size: 28px;
+    letter-spacing: 8px;
+    color: rgb(0, 229, 255);
+    background-color: rgba(10, 4, 30, 0.85);
+    border-width: 2px;
+    border-color: rgba(0, 229, 255, 0.55);
+    border-radius: 4px;
+    transition-duration: 0.12s;
+    transition-property: scale, background-color, border-color, color;
+}
+.neon-button:hover, .neon-button:focus {
+    scale: 1.05 1.05;
+    color: rgb(255, 255, 255);
+    background-color: rgba(255, 43, 214, 0.35);
+    border-color: rgb(255, 43, 214);
+}
+.neon-button:active { scale: 0.98 0.98; }
+.neon-button:disabled { opacity: 0.35; }
+.locked { color: rgb(120, 110, 150); border-color: rgba(120, 110, 150, 0.5); }
+.panel {
+    position: absolute;
+    width: 640px;
+    padding: 32px;
+    background-color: rgba(8, 3, 26, 0.95);
+    border-width: 2px;
+    border-color: rgb(255, 43, 214);
+    border-radius: 6px;
+}
+.panel-title { font-size: 40px; color: rgb(255, 43, 214); letter-spacing: 14px; margin-bottom: 24px; -unity-text-align: middle-center; }
+.neon-slider, .neon-toggle { font-size: 24px; color: rgb(200, 245, 255); margin: 12px 0; }
+.neon-slider Label, .neon-toggle Label { color: rgb(200, 245, 255); min-width: 240px; }
+.hidden { display: none; }
+.status { position: absolute; bottom: 90px; font-size: 22px; color: rgb(255, 210, 120); }
+.version { position: absolute; right: 24px; bottom: 16px; font-size: 18px; color: rgba(0, 229, 255, 0.6); }

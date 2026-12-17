@@ -8,10 +8,24 @@ public class Altar : MonoBehaviour, IInteractable, ISaveable
     [SerializeField] private Light glow;
     private bool awakened;
 
-    public string GetPrompt(GameObject actor) => "Awaken altar";
-    public bool CanInteract(GameObject actor) => !awakened;
+    public bool IsAwakened => awakened;
+    public event System.Action Awakened;   // только «живое» пробуждение, не загрузка
 
-    public void Interact(GameObject actor) => SetAwakened(true, true);
+    public string GetPrompt(GameObject actor) =>
+        InteractLock.Blocks(this, out var why) ? why : "Awaken altar";
+    public bool CanInteract(GameObject actor) => !awakened && !InteractLock.Hides(this);
+
+    public void Interact(GameObject actor)
+    {
+        if (InteractLock.Blocks(this, out _)) return;
+        SetAwakened(true, true);
+    }
+
+    // The story wakes the altar when its Shard is claimed
+    public void AwakenFromStory()
+    {
+        if (!awakened) SetAwakened(true, true);
+    }
 
     private void SetAwakened(bool value, bool withEffects)
     {
@@ -20,6 +34,7 @@ public class Altar : MonoBehaviour, IInteractable, ISaveable
         if (!value) return;
         if (withEffects) awakenVfx.Play();
         objective.Report(saveId.Id);
+        if (withEffects) Awakened?.Invoke();
     }
 
     public string CaptureJson() => awakened ? "1" : "0";

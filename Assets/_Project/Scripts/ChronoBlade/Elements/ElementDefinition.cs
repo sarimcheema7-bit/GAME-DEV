@@ -8,6 +8,8 @@ public class ElementDefinition : ScriptableObject
 {
     public Element element;
     public string displayName = "Fire";
+    [Tooltip("Name of this element's Shard in the story (Ember, Frost, Storm)")]
+    public string shardName = "Ember";
     [Tooltip("Blade, trail, spark and damage-number colour")]
     public Color color = new(1f, 0.42f, 0f);
     [Tooltip("Emissive material for icons above enemies")]

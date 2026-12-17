@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Ruins.Gameplay::ElementDefinition
   element: 2
   displayName: Ice
+  shardName: Frost
   color: {r: 0, g: 0.8980392, b: 1, a: 1}
   neonMaterial: {fileID: 2100000, guid: 3dcda51163f9ae04a9d9db6cbd54891a, type: 2}
   hitVfx: {fileID: 1315217887678319727, guid: e9d42c519dea24a27b19a7e7954a07ee, type: 3}

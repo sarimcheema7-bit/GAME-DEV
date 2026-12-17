@@ -25,7 +25,8 @@ public class ChronoMeterView : MonoBehaviour
         fill.color = meter.Value >= rewind.Cost ? ready : low;
 
         float cd = rewind.CooldownRemaining;
-        rewindTag.text = rewind.Rewinding ? "<< REWINDING"
+        rewindTag.text = !rewind.Unlocked ? "REWIND LOCKED"
+                       : rewind.Rewinding ? "<< REWINDING"
                        : cd > 0f ? $"R  REWIND {cd:0}s" : "R  REWIND";
         rewindTag.alpha = canRewind
             ? 0.75f + 0.25f * Mathf.Sin(Time.unscaledTime * 6f) : 0.35f;

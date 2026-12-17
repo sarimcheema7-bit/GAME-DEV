@@ -35,11 +35,12 @@ public class PlayerRewind : MonoBehaviour
     private float sampleTimer, cooldownTimer;
 
     public bool Rewinding { get; private set; }
+    public bool Unlocked { get; set; } = true;   // the story unlocks it in Chapter 3
     public float CooldownRemaining => Mathf.Max(0f, cooldownTimer);
     public float Cooldown => cooldown;
     public float Cost => cost;
     public float CooldownReduction { get; set; }   // "Quick Rewind" upgrade
-    public bool Ready => !Rewinding && cooldownTimer <= 0f
+    public bool Ready => Unlocked && !Rewinding && cooldownTimer <= 0f
                          && chrono.Meter.Value >= cost && buffer.Count > 1;
 
     public event Action Started, Finished;
@@ -78,6 +79,7 @@ public class PlayerRewind : MonoBehaviour
 
     private void TryRewind()
     {
+        if (!Unlocked) return;
         if (!health.IsAlive || !Ready || ChronoDirector.Instance == null
             || !ChronoDirector.Instance.BeginRewind())
         {

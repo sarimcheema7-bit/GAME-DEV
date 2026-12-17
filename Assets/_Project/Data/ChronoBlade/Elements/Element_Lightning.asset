@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Ruins.Gameplay::ElementDefinition
   element: 3
   displayName: Lightning
+  shardName: Storm
   color: {r: 0.96862745, g: 1, b: 0.2901961, a: 1}
   neonMaterial: {fileID: 2100000, guid: a5f7dd86fdb914341bb61bec3f1138d0, type: 2}
   hitVfx: {fileID: 1315217887678319727, guid: e9d42c519dea24a27b19a7e7954a07ee, type: 3}

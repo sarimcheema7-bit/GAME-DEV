@@ -7,12 +7,18 @@ public class Lever : MonoBehaviour, IInteractable, ISaveable
     [SerializeField] private UnityEvent onPulled;
     private bool pulled;
 
-    public string GetPrompt(GameObject actor) => "Pull";
-    public bool CanInteract(GameObject actor) => !pulled;
+    public bool IsPulled => pulled;
+    public event System.Action Pulled;
+
+    public string GetPrompt(GameObject actor) =>
+        InteractLock.Blocks(this, out var why) ? why : "Pull";
+    public bool CanInteract(GameObject actor) => !pulled && !InteractLock.Hides(this);
 
     public void Interact(GameObject actor)
     {
+        if (InteractLock.Blocks(this, out _)) return;
         pulled = true;
+        Pulled?.Invoke();
         animator.SetBool("Pulled", true);
         onPulled.Invoke();
     }

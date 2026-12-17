@@ -18,7 +18,7 @@ public class SaveData
 
 public class SaveSystem : MonoBehaviour
 {
-    private const int CurrentVersion = 3;
+    private const int CurrentVersion = 4;   // v4: ChronoBlade story progress
 
     private static string PathFor(int slot) =>
         Path.Combine(Application.persistentDataPath, $"save{slot}.json");
@@ -70,6 +70,8 @@ public class SaveSystem : MonoBehaviour
         }
         return true;
     }
+
+    public static bool Exists(int slot) => File.Exists(PathFor(slot));
 
     public void Delete(int slot)
     {

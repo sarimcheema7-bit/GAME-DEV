@@ -8,12 +8,14 @@ public class LockedDoor : MonoBehaviour, IInteractable, ISaveable
     private bool open;
 
     public string GetPrompt(GameObject actor) =>
-        HasKey(actor) ? "Open" : $"Requires: {requiredKey.displayName}";
+        InteractLock.Blocks(this, out var why) ? why
+        : HasKey(actor) ? "Open" : $"Requires: {requiredKey.displayName}";
 
-    public bool CanInteract(GameObject actor) => !open;
+    public bool CanInteract(GameObject actor) => !open && !InteractLock.Hides(this);
 
     public void Interact(GameObject actor)
     {
+        if (InteractLock.Blocks(this, out _)) return;
         if (!HasKey(actor)) return;   // подсказка уже сообщила о ключе
         if (requiredKey != null && consumeKey)
             Inventory(actor).TryRemove(requiredKey);

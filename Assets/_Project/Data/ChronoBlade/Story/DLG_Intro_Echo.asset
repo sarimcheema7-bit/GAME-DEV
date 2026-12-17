@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1205f09413f2034ab77ac252e38747d, type: 3}
+  m_Name: DLG_Intro_Echo
+  m_EditorClassIdentifier: Ruins.Gameplay::DialogueSequence
+  pausesGame: 0
+  headerOverride: 
+  lines:
+  - speaker: 1
+    text: I am ECHO, a fragment of the Chrono Core. The Hollow King shattered it, and time itself is cracking.
+    autoAdvance: 1.4
+  - speaker: 0
+    text: Then my blade...
+    autoAdvance: 1
+  - speaker: 1
+    text: Cracked, like the Core. Find the three Shards and we can make it whole again.
+    autoAdvance: 1.4

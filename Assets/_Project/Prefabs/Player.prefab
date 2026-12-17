@@ -716,10 +716,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6661907548936580371}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 832046307000182221}
     - targetCorrespondingSourceObject: {fileID: -2922051811116512275, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3789987380647089566}
   m_SourcePrefab: {fileID: 100100000, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+--- !u!4 &641212646839796163 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7352436545434290426, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+  m_PrefabInstance: {fileID: 7993627191032793401}
+  m_PrefabAsset: {fileID: 0}
 --- !u!23 &953576657265833371 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -2029758392988926814, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
@@ -791,6 +799,11 @@ SkinnedMeshRenderer:
 --- !u!23 &6024001136775977716 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4428899400227296205, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+  m_PrefabInstance: {fileID: 7993627191032793401}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6545247659488762522 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5459922382353263709, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
   m_PrefabInstance: {fileID: 7993627191032793401}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &6706151031779145410 stripped
@@ -1201,7 +1214,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 017aabc3373d379429f28ada7d0b28b9, type: 2}
   - {fileID: 11400000, guid: de63d9a52a134874fa919e095d8f9475, type: 2}
   - {fileID: 11400000, guid: 88b99b9b7c60eed449ac7f778a4d893e, type: 2}
-  unlocked: 010101y
+  unlocked: 000000y
   neutralColor: {r: 0, g: 0.9, b: 1, a: 1}
   switchCooldown: 0.4
   weakMultiplier: 1.5
@@ -1288,6 +1301,27 @@ MonoBehaviour:
   combat: {fileID: 2784720911369637062}
   encounterRadius: 14
   lowHealth: 0.15
+--- !u!114 &832046307000182221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7074724306158417000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3d2c2bb53d0bbc4ead7e5cd5b512f0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ruins.Gameplay::ProceduralPoses
+  motor: {fileID: 980240045207710169}
+  hips: {fileID: 641212646839796163}
+  head: {fileID: 6545247659488762522}
+  echo: {fileID: 0}
+  leanAngle: 22
+  leanRecover: 0.3
+  idleDelay: 5
+  maxHeadTurn: 55
+  glanceSpeed: 3
 --- !u!4 &7594662067371814610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}

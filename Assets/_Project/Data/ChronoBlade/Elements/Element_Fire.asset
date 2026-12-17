@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Ruins.Gameplay::ElementDefinition
   element: 1
   displayName: Fire
+  shardName: Ember
   color: {r: 1, g: 0.41568628, b: 0, a: 1}
   neonMaterial: {fileID: 2100000, guid: faa6cb9ca8fe7694f9dc7ae331e2fd62, type: 2}
   hitVfx: {fileID: 1315217887678319727, guid: e9d42c519dea24a27b19a7e7954a07ee, type: 3}

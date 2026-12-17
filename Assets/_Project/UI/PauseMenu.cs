@@ -17,20 +17,27 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
-        if (pause.WasPressedThisFrame()) Toggle();
+        // Esc / Start skips cutscenes instead of pausing
+        if (pause.WasPressedThisFrame() && !CutscenePlayer.BlocksPause) Toggle();
     }
 
     public void Toggle()
     {
         bool paused = !panel.activeSelf;
         panel.SetActive(paused);
-        Time.timeScale = paused ? 0f : 1f;
+        GamePause.Set(this, paused);
         playerInput.enabled = !paused;   // клик по кнопке меню — не удар
         Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = paused;
     }
 
     public void NewGame() => game.NewGame();
+
+    public void MainMenu()
+    {
+        GamePause.Clear();
+        UnityEngine.SceneManagement.SceneManager.LoadScene(GameLaunch.MainMenuScene);
+    }
 
     public void Quit()
     {

@@ -88,6 +88,13 @@ public class PlayerElements : MonoBehaviour, IHitModifier
         return -1;
     }
 
+    // The story equips a freshly unlocked stance
+    public void SelectStance(Element element)
+    {
+        int i = IndexOf(element);
+        if (IsUnlocked(i) && Current != stances[i]) SetStance(i, true);
+    }
+
     private void TrySwitch(int index)
     {
         if (cooldown > 0f || !IsUnlocked(index)) return;

@@ -14,14 +14,20 @@ public class GameStart : MonoBehaviour
     {
         objective.ResetRuntime();
         respawn.RespawnPoint = startPoint;
-        if (saveSystem.TryLoad(slot))
+        GamePause.Clear();
+        if (GameLaunch.Mode == LaunchMode.NewStory)
+        {
+            saveSystem.Delete(slot);          // новая история
+            GameLaunch.Mode = LaunchMode.Continue;
+        }
+        else if (saveSystem.TryLoad(slot))
             Toast.Show("Game loaded");
     }
 
     public void NewGame()
     {
-        saveSystem.Delete(slot);
-        Time.timeScale = 1f;
+        GameLaunch.Mode = LaunchMode.NewStory;
+        GamePause.Clear();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

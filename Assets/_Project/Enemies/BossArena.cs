@@ -10,6 +10,8 @@ public class BossArena : MonoBehaviour
     [SerializeField] private Health playerHealth;
     [SerializeField] private string bossName = "THE HOLLOW KING";
     private bool started;
+
+    public event System.Action Started;   // сюжет: вступительная сцена босса
     private Vector3 home;
     private Quaternion homeRotation;
 
@@ -31,6 +33,7 @@ public class BossArena : MonoBehaviour
         bossBar.alpha = 1f;
         CombatMusic.Engaged.Add(this);
         Toast.Show(bossName);
+        Started?.Invoke();
     }
 
     // Герой погиб: страж возвращается на место и восстанавливает силы

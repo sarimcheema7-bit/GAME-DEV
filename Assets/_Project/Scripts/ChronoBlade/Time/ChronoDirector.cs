@@ -53,6 +53,7 @@ public class ChronoDirector : MonoBehaviour
 
     public bool BulletTimeActive => bulletTimer > 0f;
     public bool RewindActive { get; private set; }
+    public bool CutsceneActive { get; set; }   // enemies hold still during cutscenes
     public bool FinisherActive => finisher != null;
     public float BulletTimeBonus { get; set; }   // "Extended Focus" upgrade
 
@@ -75,7 +76,7 @@ public class ChronoDirector : MonoBehaviour
 
     public void StartBulletTime()
     {
-        if (RewindActive || FinisherActive) return;
+        if (RewindActive || FinisherActive || CutsceneActive) return;
         bulletTimer = bulletDuration + BulletTimeBonus;
         pulse = 1f;
         BulletTimeStarted?.Invoke();
@@ -145,7 +146,8 @@ public class ChronoDirector : MonoBehaviour
         float dt = Time.unscaledDeltaTime;
         if (Time.timeScale > 0f) bulletTimer -= dt;
 
-        ChronoTime.EnemyTimeScale = RewindActive ? 0f : BulletTimeActive ? bulletScale : 1f;
+        ChronoTime.EnemyTimeScale = RewindActive || CutsceneActive ? 0f
+                                  : BulletTimeActive ? bulletScale : 1f;
 
         float step = dt / Mathf.Max(0.01f, blendTime);
         if (chronoVolume != null)

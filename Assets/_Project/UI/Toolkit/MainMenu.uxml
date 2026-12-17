@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Neon.uss" />
+    <ui:VisualElement name="root" class="screen">
+        <ui:VisualElement class="title-block">
+            <ui:Label name="title" text="CHRONOBLADE" class="title" />
+            <ui:Label name="subtitle" text="NEON RUINS" class="subtitle" />
+        </ui:VisualElement>
+        <ui:VisualElement name="main" class="menu">
+            <ui:Button name="continue" text="CONTINUE" class="neon-button" />
+            <ui:Button name="new-story" text="NEW STORY" class="neon-button" />
+            <ui:Button name="rift" text="CHRONO RIFT" class="neon-button" />
+            <ui:Button name="settings" text="SETTINGS" class="neon-button" />
+            <ui:Button name="quit" text="QUIT" class="neon-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="settings-panel" class="panel hidden">
+            <ui:Label text="SETTINGS" class="panel-title" />
+            <ui:Slider name="master" label="Master volume" low-value="0" high-value="1" value="1" class="neon-slider" />
+            <ui:Toggle name="rift-debug" label="Debug: unlock Chrono Rift" class="neon-toggle" />
+            <ui:Button name="settings-back" text="BACK" class="neon-button" />
+        </ui:VisualElement>
+        <ui:Label name="status" text="" class="status" />
+        <ui:Label name="version" text="v1.0" class="version" />
+    </ui:VisualElement>
+</ui:UXML>

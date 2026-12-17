@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47be1f2efa7f7db47a686c37da842452, type: 3}
+  m_Name: Chapter_2_FrostVault
+  m_EditorClassIdentifier: Ruins.Gameplay::ChapterDefinition
+  chapter: 2
+  title: CHAPTER 2
+  subtitle: FROST VAULT
+  objective: Defeat the Frost guardians and claim the Frost Shard
+  objectiveAfterShard: Pull the lever to open the north-west gate
+  intro: {fileID: 11400000, guid: 21d98a9329955384186a4f910e5e04fe, type: 2}
+  shardLines: {fileID: 11400000, guid: f667ce1cf933f144dab60ed20edac0d0, type: 2}
+  shard: 2

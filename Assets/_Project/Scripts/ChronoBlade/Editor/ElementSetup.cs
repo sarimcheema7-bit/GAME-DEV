@@ -55,21 +55,22 @@ public static class ElementSetup
         var hit = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/VFX/VFX_Hit.prefab");
         ringVfx = StanceRingPrefab();
 
-        Fire = MakeElement("Element_Fire", global::Element.Fire, "Fire", Orange, NeonSetup.NeonOrange, hit,
+        Fire = MakeElement("Element_Fire", global::Element.Fire, "Fire", "Ember", Orange, NeonSetup.NeonOrange, hit,
             Sound("SFX_Fire", 0.8f, new Vector2(0.7f, 0.85f), "sfx_hit_heavy"));
-        Ice = MakeElement("Element_Ice", global::Element.Ice, "Ice", Cyan, NeonSetup.NeonCyan, hit,
+        Ice = MakeElement("Element_Ice", global::Element.Ice, "Ice", "Frost", Cyan, NeonSetup.NeonCyan, hit,
             Sound("SFX_Ice", 0.7f, new Vector2(1.35f, 1.6f), "sfx_armor"));
-        Lightning = MakeElement("Element_Lightning", global::Element.Lightning, "Lightning", Yellow, neonYellow, hit,
+        Lightning = MakeElement("Element_Lightning", global::Element.Lightning, "Lightning", "Storm", Yellow, neonYellow, hit,
             Sound("SFX_Lightning", 0.6f, new Vector2(1.6f, 1.9f), "sfx_vulnerable"));
         Sound("SFX_Stance", 0.5f, new Vector2(1.4f, 1.6f), "sfx_altar");
     }
 
-    private static ElementDefinition MakeElement(string file, Element e, string name, Color color,
+    private static ElementDefinition MakeElement(string file, Element e, string name, string shardName, Color color,
                                              Material neon, GameObject hitVfx, SoundData sfx)
     {
         var d = LoadOrCreateAsset<ElementDefinition>($"{ElementDir}/{file}.asset");
         d.element = e;
         d.displayName = name;
+        d.shardName = shardName;
         d.color = color;
         d.neonMaterial = neon;
         d.hitVfx = hitVfx;

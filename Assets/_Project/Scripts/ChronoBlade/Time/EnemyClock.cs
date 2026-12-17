@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -12,6 +13,10 @@ public class EnemyClock : MonoBehaviour
 
     private float slowFactor = 1f, slowTimer, freezeTimer;
 
+    // Every active enemy (encounter checks, spawners) without Find calls
+    public static readonly List<EnemyClock> All = new();
+    public Health Health { get; private set; }
+
     public float BaseMoveSpeed { get; set; }
     public float BaseAnimatorSpeed { get; set; } = 1f;
     public bool Frozen => freezeTimer > 0f;
@@ -23,7 +28,14 @@ public class EnemyClock : MonoBehaviour
     void Awake()
     {
         if (agent != null) BaseMoveSpeed = agent.speed;
+        Health = GetComponent<Health>();
     }
+
+    void OnEnable() => All.Add(this);
+    void OnDisable() => All.Remove(this);
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRegistry() => All.Clear();
 
     // percent: 0.4 = 40 % slower. Re-applying refreshes, does not stack.
     public void Slow(float percent, float duration)

@@ -704,6 +704,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4395414477283423344}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7620565122209882241}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7803446176792510236}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7764553250166538459}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6661907548936580371}
     - targetCorrespondingSourceObject: {fileID: -2922051811116512275, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3789987380647089566}
@@ -1198,6 +1210,84 @@ MonoBehaviour:
   switchSound: {fileID: 11400000, guid: 016cd9f6767828749890522136b4d3f7, type: 2}
   boltMaterial: {fileID: 2100000, guid: cdd74b9f4c19ebc4aa09b415ac825dff, type: 2}
   animator: {fileID: 4361350297710755654}
+--- !u!114 &7620565122209882241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7074724306158417000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb2790e687ef1eb4bafd8b17f3bc0648, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ruins.Gameplay::PerfectDodge
+  motor: {fileID: 980240045207710169}
+  health: {fileID: 4820842261233401191}
+  window: 0.2
+  cooldown: 1
+  perfectSound: {fileID: 11400000, guid: 8a895f3ec3510344eb439b545a2b0cae, type: 2}
+  popupColor: {r: 0, g: 0.9, b: 1, a: 1}
+--- !u!114 &7803446176792510236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7074724306158417000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd9eef8461f0fc44fb4ac6a72beab734, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ruins.Gameplay::PlayerChrono
+  combat: {fileID: 2784720911369637062}
+  dodge: {fileID: 7620565122209882241}
+  perHit: 5
+  perKill: 15
+  perPerfectDodge: 35
+  max: 100
+--- !u!114 &7764553250166538459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7074724306158417000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdec99c847c70454285eb3f510a4ad69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ruins.Gameplay::PlayerRewind
+  input: {fileID: 9100121150374818488}
+  motor: {fileID: 980240045207710169}
+  combat: {fileID: 2784720911369637062}
+  chrono: {fileID: 7803446176792510236}
+  health: {fileID: 4820842261233401191}
+  animator: {fileID: 4361350297710755654}
+  ghosts: {fileID: 107013026966556248}
+  historySeconds: 3
+  sampleRate: 20
+  playbackTime: 0.6
+  cost: 50
+  cooldown: 10
+  ghostCount: 6
+  rewindSound: {fileID: 11400000, guid: b9c9831238aad964d90dbfa193868f9d, type: 2}
+  deniedSound: {fileID: 11400000, guid: 6e80ec6da06ec3747bf32f0369afca28, type: 2}
+--- !u!114 &6661907548936580371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7074724306158417000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5b845e61b4fa8f4fad655cdce923b89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ruins.Gameplay::FinisherTriggers
+  combat: {fileID: 2784720911369637062}
+  encounterRadius: 14
+  lowHealth: 0.15
 --- !u!4 &7594662067371814610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}

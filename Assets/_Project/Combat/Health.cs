@@ -16,6 +16,7 @@ public class Health : MonoBehaviour, IDamageable
     public event Action<float, float> Changed;
     public event Action<float, Vector3> Damaged;   // урон, точка удара
     public event Action Died;
+    public event Action<Vector3> Blocked;          // удар пришёлся в неуязвимость (рывок)
 
     // Any Health took damage: damage numbers, meters, lifesteal
     public static event Action<Health, float, Vector3> AnyDamaged;
@@ -26,7 +27,9 @@ public class Health : MonoBehaviour, IDamageable
 
     public void TakeDamage(float amount, Vector3 hitPoint)
     {
-        if (!IsAlive || Invulnerable || Time.time < invulnerableUntil) return;
+        if (!IsAlive) return;
+        if (Invulnerable) { Blocked?.Invoke(hitPoint); return; }
+        if (Time.time < invulnerableUntil) return;
         invulnerableUntil = Time.time + hitInvulnerability;
         Apply(amount, hitPoint, false);
     }
@@ -54,6 +57,14 @@ public class Health : MonoBehaviour, IDamageable
     {
         if (!IsAlive) return;
         Current = Mathf.Min(max, Current + amount);
+        Changed?.Invoke(Current, max);
+    }
+
+    // Rewind restores an earlier health value
+    public void SetCurrent(float value)
+    {
+        if (!IsAlive) return;
+        Current = Mathf.Clamp(value, 1f, max);
         Changed?.Invoke(Current, max);
     }
 

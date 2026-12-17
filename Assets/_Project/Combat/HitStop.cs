@@ -7,11 +7,14 @@ public class HitStop : MonoBehaviour
     private Coroutine running;
     private float resumeScale = 1f;
 
+    // Slow-motion finishers own Time.timeScale while they run
+    public bool Blocked { get; set; }
+
     void Awake() => Instance = this;
 
     public void Freeze(float duration, float scale = 0.02f)
     {
-        if (Time.timeScale == 0f) return;          // игра на паузе
+        if (Time.timeScale == 0f || Blocked) return;   // пауза или финишер
         if (running != null) StopCoroutine(running);
         else resumeScale = Time.timeScale;
         running = StartCoroutine(FreezeRoutine(duration, scale));

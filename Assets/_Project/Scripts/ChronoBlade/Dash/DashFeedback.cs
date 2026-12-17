@@ -94,12 +94,12 @@ public class DashFeedback : MonoBehaviour
     {
         for (int i = 0; i < ghostsPerDash; i++)
         {
-            Spawn();
+            SpawnGhost();
             yield return new WaitForSeconds(spawnInterval);
         }
     }
 
-    private void Spawn()
+    public void SpawnGhost()
     {
         Ghost g = pool[next];
         next = (next + 1) % pool.Count;

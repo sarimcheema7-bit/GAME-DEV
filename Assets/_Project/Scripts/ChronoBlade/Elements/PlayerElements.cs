@@ -136,7 +136,7 @@ public class PlayerElements : MonoBehaviour, IHitModifier
             case Element.Ice:
                 if (status != null && status.ApplyIce(Current,
                         Mathf.Max(1, Current.freezeHits - FreezeHitsReduction)))
-                    Toast.Show("FROZEN!");
+                    ChronoPopup.Show("FROZEN", Current.color);
                 break;
             case Element.Lightning:
                 Chain(c.GetComponent<Health>(), point);

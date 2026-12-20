@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
@@ -33,6 +35,7 @@ public static class CoverageSetup
         var boneMat = graphs.bone;
         SetupEnemyPrefabs(ev, boneMat);
         SetupPlayerPrefab();
+        SetupCombatStateMachine();
         SetupParticles();
 
         WireStory(ev);
@@ -274,6 +277,59 @@ public static class CoverageSetup
             Set(noise, "input", root.GetComponent<PlayerInputReader>());
             Set(noise, "motor", root.GetComponent<PlayerMotor>());
         });
+    }
+
+    // ================================================================ animator
+    // Kael's three-hit combo moves into a "Combat" sub-state machine on the
+    // base layer: Locomotion -> Combat/Attack1 -> Attack2 -> Attack3, each
+    // returning to Locomotion (the UpperBody mask layer stays as it is)
+    private static void SetupCombatStateMachine()
+    {
+        var ac = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/_Project/Animation/Knight.controller");
+        var root = ac.layers[0].stateMachine;
+        if (root.stateMachines.Any(c => c.stateMachine.name == "Combat")) return;
+
+        var combat = root.AddStateMachine("Combat", new Vector3(520f, 200f, 0f));
+        var moved = new Dictionary<AnimatorState, AnimatorState>();
+        int i = 0;
+        foreach (var name in new[] { "Attack1", "Attack2", "Attack3" })
+        {
+            var old = root.states.First(c => c.state.name == name).state;
+            var copy = combat.AddState(name, new Vector3(300f + 240f * i++, 120f, 0f));
+            copy.motion = old.motion;
+            copy.speed = old.speed;
+            copy.writeDefaultValues = old.writeDefaultValues;
+            copy.tag = "Combat";
+            moved[old] = copy;
+        }
+        combat.defaultState = moved.Values.First();
+
+        foreach (var (old, copy) in moved.Select(kv => (kv.Key, kv.Value)))
+            foreach (var t in old.transitions)
+            {
+                var to = moved.TryGetValue(t.destinationState, out var inside) ? inside : t.destinationState;
+                CopyTransition(t, copy.AddTransition(to));
+            }
+        // whatever led into the combo now leads into the sub-state machine
+        foreach (var c in root.states)
+            foreach (var t in c.state.transitions)
+                if (t.destinationState != null && moved.TryGetValue(t.destinationState, out var inside))
+                    t.destinationState = inside;
+        foreach (var old in moved.Keys) root.RemoveState(old);
+        EditorUtility.SetDirty(ac);
+    }
+
+    private static void CopyTransition(AnimatorStateTransition from, AnimatorStateTransition to)
+    {
+        to.conditions = from.conditions;
+        to.hasExitTime = from.hasExitTime;
+        to.exitTime = from.exitTime;
+        to.hasFixedDuration = from.hasFixedDuration;
+        to.duration = from.duration;
+        to.offset = from.offset;
+        to.interruptionSource = from.interruptionSource;
+        to.orderedInterruption = from.orderedInterruption;
+        to.canTransitionToSelf = from.canTransitionToSelf;
     }
 
     // ================================================================ particle VFX

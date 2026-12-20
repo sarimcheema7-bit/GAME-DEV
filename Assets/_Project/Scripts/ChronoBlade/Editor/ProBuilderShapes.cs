@@ -35,6 +35,7 @@ public static class ProBuilderShapes
         pb.GetComponent<MeshRenderer>().sharedMaterial = mat;
         pb.ToMesh();
         pb.Refresh();
+        UnityEditor.ProBuilder.EditorMeshUtility.Optimize(pb, true);   // + lightmap UVs for the bake
         var b = pb.GetComponent<MeshFilter>().sharedMesh.bounds;
         var rot = Quaternion.Euler(0f, yaw, 0f);
         pb.transform.SetParent(parent, false);

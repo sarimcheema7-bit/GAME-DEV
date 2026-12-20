@@ -66,6 +66,7 @@ public static class LightingSetup
     private static void Prepare(bool ruins)
     {
         Lightmapping.lightingSettings = Settings();
+        ShadowmaskQuality();
         LightmapUvs();
 
         // the moon becomes Mixed: baked bounce + shadowmask for static shadows
@@ -94,6 +95,18 @@ public static class LightingSetup
         ReflectionProbes(root, ruins);
         Lods();
         OcclusionFlags();
+    }
+
+    // Plain Shadowmask on every quality level: static geometry keeps its baked
+    // shadows and stops re-rendering into the realtime shadow map
+    // (Distance Shadowmask cost ~1000 extra draw calls in the Ruins)
+    private static void ShadowmaskQuality()
+    {
+        var qs = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/QualitySettings.asset")[0]);
+        var levels = qs.FindProperty("m_QualitySettings");
+        for (int i = 0; i < levels.arraySize; i++)
+            levels.GetArrayElementAtIndex(i).FindPropertyRelative("shadowmaskMode").intValue = (int)ShadowmaskMode.Shadowmask;
+        qs.ApplyModifiedPropertiesWithoutUndo();
     }
 
     private static LightingSettings Settings()

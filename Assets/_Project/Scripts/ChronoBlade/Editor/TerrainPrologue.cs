@@ -93,9 +93,12 @@ public static class TerrainPrologue
         go.layer = 10;   // Environment
         var terrain = go.GetComponent<Terrain>();
         terrain.materialTemplate = FromShader("M_Terrain", "Universal Render Pipeline/Terrain/Lit");
-        terrain.detailObjectDistance = 70f;
-        terrain.treeBillboardDistance = 120f;
+        // the fog ends at 75 m: no trees past 90 m, grass to 45 m at 60% density
+        terrain.treeDistance = 90f;
+        terrain.detailObjectDistance = 45f;
+        terrain.detailObjectDensity = 0.6f;
         terrain.basemapDistance = 120f;
+        terrain.drawInstanced = true;
         EditorUtility.SetDirty(data);
         return terrain;
     }

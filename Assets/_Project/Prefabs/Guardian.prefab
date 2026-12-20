@@ -1707,6 +1707,8 @@ MonoBehaviour:
   frozenTint: {r: 0.55, g: 0.85, b: 1.3, a: 1}
   burnGlow: {r: 1, g: 0.35, b: 0, a: 1}
   burnIntensity: 1.6
+  burnFx: {fileID: 0}
+  freezeVfx: {fileID: 0}
 --- !u!114 &7138910641931896285
 MonoBehaviour:
   m_ObjectHideFlags: 0

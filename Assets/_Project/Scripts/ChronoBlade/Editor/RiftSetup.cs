@@ -262,7 +262,7 @@ public static class RiftSetup
         for (int i = root.childCount - 1; i >= 0; i--) Object.DestroyImmediate(root.GetChild(i).gameObject);
         var magenta = EmissiveLit("Neon_Magenta", Magenta, 4f);
         var cyan = EmissiveLit("Neon_Cyan", Cyan, 4f);
-        var vfx = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabDir + "/VFX_StanceRing.prefab");
+        var vfx = AssetDatabase.LoadAssetAtPath<GameObject>(VfxPrefabs.VfxDir + "/VFX_PortalSpawn.prefab");
         var sound = AssetDatabase.LoadAssetAtPath<SoundData>(DataDir + "/SFX_Stance.asset");
 
         var portals = new RiftPortal[PortalCount];

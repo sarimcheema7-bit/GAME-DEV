@@ -13,7 +13,7 @@ using static SetupUtil;
 public static class ElementSetup
 {
     private const string ScenePath = "Assets/_Project/Scenes/Ruins.unity";
-    private const string ElementDir = DataDir + "/Elements";
+    public const string ElementDir = DataDir + "/Elements";
     public static readonly Color Yellow = Hex("#F7FF4A");
 
     public static ElementDefinition Fire, Ice, Lightning;

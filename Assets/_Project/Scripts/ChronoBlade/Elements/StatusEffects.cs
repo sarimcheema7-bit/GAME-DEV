@@ -23,6 +23,10 @@ public class StatusEffects : MonoBehaviour, IPoolable
     [SerializeField] private Color burnGlow = new(1f, 0.35f, 0f);
     [Tooltip("Burn flicker emission intensity")]
     [SerializeField] private float burnIntensity = 1.6f;
+    [Tooltip("Looping embers while burning (child particle system)")]
+    [SerializeField] private ParticleSystem burnFx;
+    [Tooltip("Pooled shard burst when the enemy freezes solid")]
+    [SerializeField] private GameObject freezeVfx;
 
     private readonly BurnStatus burn = new();
     private readonly FreezeBuildup freeze = new();
@@ -59,6 +63,7 @@ public class StatusEffects : MonoBehaviour, IPoolable
         if (!canFreeze || !freeze.AddHit(Time.time, hitsNeeded, ice.freezeWindow))
             return false;
         clock.Freeze(ice.freezeDuration);
+        VfxPool.Spawn(freezeVfx, transform.position + Vector3.up * 1f, Quaternion.identity, 1f, ice.color);
         return true;
     }
 
@@ -77,6 +82,11 @@ public class StatusEffects : MonoBehaviour, IPoolable
     void LateUpdate()
     {
         bool frozen = clock.Frozen, burning = burn.Active;
+        if (burnFx != null && burning != burnFx.isEmitting)
+        {
+            if (burning) burnFx.Play();
+            else burnFx.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
         bool ended = tinted && (!frozen && wasFrozen || !burning && wasBurning);
         wasFrozen = frozen;
         wasBurning = burning;

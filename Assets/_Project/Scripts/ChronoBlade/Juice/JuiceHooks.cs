@@ -11,6 +11,8 @@ public class JuiceHooks : MonoBehaviour
     [SerializeField] private BossController boss;
     [SerializeField] private Color perfectFlash = new(0.3f, 0.95f, 1f);
     [SerializeField] private Color phaseFlash = new(1f, 0.25f, 0.4f);
+    [Tooltip("Shockwave at the boss when he roars into phase 2")]
+    [SerializeField] private GameObject roarVfx;
 
     void OnEnable()
     {
@@ -49,6 +51,8 @@ public class JuiceHooks : MonoBehaviour
     {
         if (phase < 2) return;
         ScreenFlash.Flash(phaseFlash, 0.35f);
+        if (boss != null)
+            VfxPool.Spawn(roarVfx, boss.transform.position + Vector3.up * 0.2f, Quaternion.identity, 2f, phaseFlash);
         Rumble.Pulse(1f, 0.6f, 0.7f);
     }
 }

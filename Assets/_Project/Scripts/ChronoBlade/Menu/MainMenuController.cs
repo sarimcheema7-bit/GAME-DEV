@@ -2,12 +2,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-// Main menu (UI Toolkit): Continue / New Story / Chrono Rift / Settings / Quit.
+// Main menu (UI Toolkit): Continue / New Story / Chrono Rift / How to Play /
+// Settings / Quit.
 // Mouse, keyboard and gamepad all work (focus starts on the first button).
 public class MainMenuController : MonoBehaviour
 {
-    private const string MasterVolumeKey = "MasterVolume";
-
     [SerializeField] private UIDocument document;
     [Tooltip("Scene of the roguelite mode")]
     [SerializeField] private string riftScene = "ChronoRift";
@@ -23,7 +22,7 @@ public class MainMenuController : MonoBehaviour
         UnityEngine.Cursor.lockState = CursorLockMode.None;
         UnityEngine.Cursor.visible = true;
         GamePause.Clear();
-        AudioListener.volume = PlayerPrefs.GetFloat(MasterVolumeKey, 1f);
+        AudioListener.volume = 1f;   // volumes live in the AudioMixer (GameSettings)
 
         var root = document.rootVisualElement;
         main = root.Q("main");
@@ -46,13 +45,7 @@ public class MainMenuController : MonoBehaviour
         root.Q<Label>("best").text = GameLaunch.RiftUnlocked ? RiftDirector.BestText() : "";
         root.Q<Button>("quit").clicked += Quit;
 
-        var master = root.Q<Slider>("master");
-        master.value = AudioListener.volume;
-        master.RegisterValueChangedCallback(e =>
-        {
-            AudioListener.volume = e.newValue;
-            PlayerPrefs.SetFloat(MasterVolumeKey, e.newValue);
-        });
+        SettingsPanel.Bind(settings);
         var debug = root.Q<Toggle>("rift-debug");
         debug.value = PlayerPrefs.GetInt(GameLaunch.RiftDebugKey, 0) == 1;
         debug.RegisterValueChangedCallback(e =>

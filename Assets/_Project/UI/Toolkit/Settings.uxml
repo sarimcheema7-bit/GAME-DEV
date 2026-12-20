@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="settings-fields" class="settings-fields">
+        <ui:Slider name="master" label="Master volume" low-value="0" high-value="1" value="1" class="neon-slider" />
+        <ui:Slider name="music" label="Music volume" low-value="0" high-value="1" value="0.8" class="neon-slider" />
+        <ui:Slider name="sfx" label="SFX volume" low-value="0" high-value="1" value="1" class="neon-slider" />
+        <ui:Slider name="sensitivity" label="Camera sensitivity" low-value="0.25" high-value="2" value="1" class="neon-slider" />
+        <ui:Toggle name="bloom" label="Bloom" value="true" class="neon-toggle" />
+        <ui:Toggle name="fullscreen" label="Fullscreen" value="true" class="neon-toggle" />
+    </ui:VisualElement>
+</ui:UXML>

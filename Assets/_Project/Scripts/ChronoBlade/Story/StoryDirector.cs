@@ -126,6 +126,7 @@ public class StoryDirector : MonoBehaviour, ISaveable
     private void NewStory()
     {
         state = new State();
+        TutorialTip.ResetAll();
         ApplyUnlocks();
         echo.SetHidden(true);
         introCutscene.Play(() =>
@@ -133,7 +134,7 @@ public class StoryDirector : MonoBehaviour, ISaveable
             echo.SetHidden(false);
             SetObjective(Def(StoryChapter.Prologue).objective, Target(chapterTargets, 0));
             DialogueRunner.Instance.Play(prologueTutorial);
-            Toast.Show("[Ctrl] DASH  —  untouchable while dashing");
+            TutorialTip.Show("dash", "CTRL  /  B", "DASH — untouchable while dashing, two charges");
             MarkHint("dash");
         });
     }
@@ -209,8 +210,19 @@ public class StoryDirector : MonoBehaviour, ISaveable
                 SetObjective(def.objectiveAfterShard, Target(afterShardTargets, state.chapter));
                 saveSystem.Save(saveSlot);
                 Toast.Show("Progress saved");
+                ShowShardTip(e.element);
             });
         });
+    }
+
+    private static void ShowShardTip(Element e)
+    {
+        if (e == Element.Fire)
+            TutorialTip.Show("stance", "1  2  3  /  D-PAD", "SWITCH STANCE — hit what each enemy is weak to");
+        else if (e == Element.Ice)
+            TutorialTip.Show("perfect", "CTRL  /  B", "PERFECT DODGE — dash just before a hit lands for bullet-time");
+        else if (e == Element.Lightning)
+            TutorialTip.Show("rewind", "R  /  RB", "REWIND — undo the last 3 s (costs half the Chrono Meter)");
     }
 
     public void CollectLog(string id)

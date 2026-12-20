@@ -50,9 +50,12 @@ public static class RiftSetup
         AdjustHud();
         CreateDirector(waves, cards, portals, boss, bossBar, ui);
 
+        SaveArenaPrefab(level);
+
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveOpenScenes();
         AssetDatabase.SaveAssets();
+        BuildMenuBackdrop();
         UpdateBuildScenes();
         EditorSceneManager.OpenScene(RuinsPath);
         Debug.Log("ChronoBlade Phase 4 setup done");
@@ -550,6 +553,48 @@ public static class RiftSetup
         Set(director, "bossBar", bossBar);
         Set(director, "cards", ui.cards);
         Set(director, "summary", ui.summary);
+    }
+
+    // ================================================================ main menu
+    private const string ArenaPrefabPath = PrefabDir + "/RiftArena.prefab";
+
+    // The arena's look (no colliders needed) as a prefab for the menu backdrop
+    private static void SaveArenaPrefab(Transform level)
+    {
+        var root = new GameObject("RiftArena");
+        foreach (var n in new[] { "Floors", "Walls", "Decor", "NeonAccents" })
+            Object.Instantiate(level.Find(n).gameObject, root.transform).name = n;
+        foreach (var c in root.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
+        PrefabUtility.SaveAsPrefabAsset(root, ArenaPrefabPath);
+        Object.DestroyImmediate(root);
+    }
+
+    // Main menu: the camera slowly circles the arena (replaces the ring backdrop)
+    private static void BuildMenuBackdrop()
+    {
+        EditorSceneManager.OpenScene("Assets/_Project/Scenes/MainMenu.unity");
+        foreach (var n in new[] { "Backdrop", "RiftArena", "MenuMoon" })
+        {
+            var old = GameObject.Find(n);
+            if (old != null) Object.DestroyImmediate(old);
+        }
+        var arena = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ArenaPrefabPath));
+        arena.name = "RiftArena";
+
+        var moon = new GameObject("MenuMoon").AddComponent<Light>();
+        moon.type = LightType.Directional;
+        moon.color = Hex("#6A5CFF");
+        moon.intensity = 0.35f;
+        moon.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+
+        var cam = Camera.main;
+        GetOrAdd<MenuOrbitCamera>(cam.gameObject);
+        cam.farClipPlane = 200f;
+        RenderSettings.fogStartDistance = 25f;
+        RenderSettings.fogEndDistance = 90f;
+
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        EditorSceneManager.SaveOpenScenes();
     }
 
     // Main menu first, then the story, then the Rift (when it exists)

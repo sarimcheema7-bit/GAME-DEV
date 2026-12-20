@@ -17,5 +17,5 @@ MonoBehaviour:
   volume: 0.8
   pitchRange: {x: 0.92, y: 1.08}
   spatialBlend: 0.7
-  output: {fileID: 0}
+  output: {fileID: -4239519840543981575, guid: c035bb952c9433b4fa8e7bf0cfbf18ab, type: 2}
   cooldown: 0.03

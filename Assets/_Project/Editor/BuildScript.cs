@@ -22,6 +22,23 @@ public static class BuildScript
         Build(BuildTarget.WebGL, "Builds/Web");
     }
 
+    // ChronoBlade release: Build/Windows/ChronoBlade.exe (main menu, story, Chrono Rift)
+    [MenuItem("ChronoBlade/Build/Windows")]
+    public static void BuildChronoBladeWindows()
+    {
+        PlayerSettings.productName = "ChronoBlade";
+        PlayerSettings.bundleVersion = "1.0.0";
+        Build(BuildTarget.StandaloneWindows64, "Build/Windows/ChronoBlade.exe");
+    }
+
+    [MenuItem("ChronoBlade/Build/Web")]
+    public static void BuildChronoBladeWeb()
+    {
+        PlayerSettings.productName = "ChronoBlade";
+        PlayerSettings.WebGL.decompressionFallback = true;
+        Build(BuildTarget.WebGL, "Build/Web");
+    }
+
     private static void Build(BuildTarget target, string path)
     {
         var options = new BuildPlayerOptions

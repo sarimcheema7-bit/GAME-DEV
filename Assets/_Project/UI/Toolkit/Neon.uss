@@ -53,6 +53,10 @@
 .neon-slider Label, .neon-toggle Label { color: rgb(200, 245, 255); min-width: 240px; }
 .hidden { display: none; }
 .panel.wide { width: 1100px; }
+.pause-screen { background-color: rgba(4, 2, 16, 0.7); position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.pause-panel { width: 520px; position: relative; }
+.pause-subtitle { font-size: 22px; color: rgb(0, 229, 255); letter-spacing: 8px; -unity-text-align: middle-center; margin-top: -14px; margin-bottom: 18px; }
+.pause-logs { font-size: 20px; color: rgb(255, 210, 120); -unity-text-align: middle-center; margin-top: 12px; }
 .controls { margin-bottom: 18px; }
 .control-row { flex-direction: row; padding: 6px 0; border-bottom-width: 1px; border-color: rgba(0, 229, 255, 0.15); }
 .control-row Label { font-size: 22px; color: rgb(200, 245, 255); }

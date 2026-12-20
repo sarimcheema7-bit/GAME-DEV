@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Template name="Settings" src="Settings.uxml" />
+    <Style src="Neon.uss" />
+    <ui:VisualElement name="pause-root" class="screen pause-screen hidden">
+        <ui:VisualElement name="pause-main" class="panel pause-panel">
+            <ui:Label name="pause-title" text="PAUSED" class="panel-title" />
+            <ui:Label name="pause-subtitle" text="" class="pause-subtitle" />
+            <ui:Button name="resume" text="RESUME" class="neon-button" />
+            <ui:Button name="pause-settings" text="SETTINGS" class="neon-button" />
+            <ui:Button name="restart" text="RESTART" class="neon-button" />
+            <ui:Button name="main-menu" text="MAIN MENU" class="neon-button" />
+            <ui:Button name="pause-quit" text="QUIT" class="neon-button" />
+            <ui:Label name="logs" text="" class="pause-logs" />
+        </ui:VisualElement>
+        <ui:VisualElement name="settings-panel" class="panel hidden">
+            <ui:Label text="SETTINGS" class="panel-title" />
+            <ui:Instance template="Settings" />
+            <ui:Button name="settings-back" text="BACK" class="neon-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

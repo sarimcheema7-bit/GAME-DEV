@@ -32,6 +32,7 @@ public class StatusEffects : MonoBehaviour
     // What the last hit was, for damage numbers and popups
     public HitInfo LastHit { get; private set; }
     public bool Burning => burn.Active;
+    public bool DiedBurning { get; private set; }   // "Wildfire" spreads the flames
     public bool Frozen => clock.Frozen;
     public event System.Action<Element> Applied;   // fx hooks (Wildfire, etc.)
 
@@ -95,6 +96,7 @@ public class StatusEffects : MonoBehaviour
 
     private void OnDied()
     {
+        DiedBurning = burn.Active;
         burn.Clear();
         freeze.Clear();
         clock.ClearStatus();

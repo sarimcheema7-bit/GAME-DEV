@@ -18,7 +18,7 @@ public class PauseMenu : MonoBehaviour
     void Update()
     {
         // Esc / Start skips cutscenes instead of pausing
-        if (pause.WasPressedThisFrame() && !CutscenePlayer.BlocksPause) Toggle();
+        if (pause.WasPressedThisFrame() && !CutscenePlayer.BlocksPause && !GamePause.ModalOpen) Toggle();
     }
 
     public void Toggle()
@@ -31,7 +31,17 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = paused;
     }
 
-    public void NewGame() => game.NewGame();
+    public void NewGame()
+    {
+        // the Chrono Rift has no story save: "new game" restarts the run
+        if (game != null) game.NewGame();
+        else
+        {
+            GamePause.Clear();
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            UnityEngine.SceneManagement.SceneManager.LoadScene(scene.name);
+        }
+    }
 
     public void MainMenu()
     {

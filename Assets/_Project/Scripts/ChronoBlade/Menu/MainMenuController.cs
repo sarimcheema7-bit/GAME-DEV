@@ -15,7 +15,7 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private float pulseSpeed = 2.4f;
 
     private Button continueButton, riftButton;
-    private VisualElement main, settings;
+    private VisualElement main, settings, howTo, titleBlock;
     private Label title, status;
 
     void OnEnable()
@@ -39,6 +39,11 @@ public class MainMenuController : MonoBehaviour
         riftButton.clicked += Rift;
         root.Q<Button>("settings").clicked += () => ShowSettings(true);
         root.Q<Button>("settings-back").clicked += () => ShowSettings(false);
+        howTo = root.Q("how-to-panel");
+        titleBlock = root.Q("title-block");
+        root.Q<Button>("how-to").clicked += () => ShowHowTo(true);
+        root.Q<Button>("how-to-back").clicked += () => ShowHowTo(false);
+        root.Q<Label>("best").text = GameLaunch.RiftUnlocked ? RiftDirector.BestText() : "";
         root.Q<Button>("quit").clicked += Quit;
 
         var master = root.Q<Slider>("master");
@@ -109,6 +114,16 @@ public class MainMenuController : MonoBehaviour
         status.text = "";
         if (show) settings.Q<Slider>("master").Focus();
         else main.Q<Button>("settings").Focus();
+    }
+
+    private void ShowHowTo(bool show)
+    {
+        howTo.EnableInClassList("hidden", !show);
+        main.EnableInClassList("hidden", show);
+        titleBlock.EnableInClassList("hidden", show);   // the control table needs the room
+        status.text = "";
+        if (show) howTo.Q<Button>("how-to-back").Focus();
+        else main.Q<Button>("how-to").Focus();
     }
 
     private static void Quit()

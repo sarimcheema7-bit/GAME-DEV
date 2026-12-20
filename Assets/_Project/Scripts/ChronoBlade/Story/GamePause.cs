@@ -9,6 +9,10 @@ public static class GamePause
 
     public static bool IsPaused => reasons.Count > 0;
 
+    // A full-screen choice (upgrade cards, run summary) is up: Esc must not
+    // open the pause menu on top of it
+    public static bool ModalOpen { get; set; }
+
     public static void Set(object reason, bool paused)
     {
         if (paused) reasons.Add(reason);
@@ -19,11 +23,16 @@ public static class GamePause
     public static void Clear()
     {
         reasons.Clear();
+        ModalOpen = false;
         Time.timeScale = 1f;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Reset() => reasons.Clear();
+    private static void Reset()
+    {
+        reasons.Clear();
+        ModalOpen = false;
+    }
 }
 
 // How the Ruins scene was entered from the main menu

@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="Neon.uss" />
     <ui:VisualElement name="root" class="screen">
-        <ui:VisualElement class="title-block">
+        <ui:VisualElement name="title-block" class="title-block">
             <ui:Label name="title" text="CHRONOBLADE" class="title" />
             <ui:Label name="subtitle" text="NEON RUINS" class="subtitle" />
         </ui:VisualElement>
@@ -9,14 +9,35 @@
             <ui:Button name="continue" text="CONTINUE" class="neon-button" />
             <ui:Button name="new-story" text="NEW STORY" class="neon-button" />
             <ui:Button name="rift" text="CHRONO RIFT" class="neon-button" />
+            <ui:Button name="how-to" text="HOW TO PLAY" class="neon-button" />
             <ui:Button name="settings" text="SETTINGS" class="neon-button" />
             <ui:Button name="quit" text="QUIT" class="neon-button" />
+            <ui:Label name="best" text="" class="best" />
         </ui:VisualElement>
         <ui:VisualElement name="settings-panel" class="panel hidden">
             <ui:Label text="SETTINGS" class="panel-title" />
             <ui:Slider name="master" label="Master volume" low-value="0" high-value="1" value="1" class="neon-slider" />
             <ui:Toggle name="rift-debug" label="Debug: unlock Chrono Rift" class="neon-toggle" />
             <ui:Button name="settings-back" text="BACK" class="neon-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="how-to-panel" class="panel wide hidden">
+            <ui:Label text="HOW TO PLAY" class="panel-title" />
+            <ui:VisualElement class="controls">
+                <ui:VisualElement class="control-row header">
+                    <ui:Label text="ACTION" class="c-action" /><ui:Label text="KEYBOARD / MOUSE" class="c-key" /><ui:Label text="GAMEPAD" class="c-pad" />
+                </ui:VisualElement>
+                <ui:VisualElement class="control-row"><ui:Label text="Move / Run" class="c-action" /><ui:Label text="WASD / Shift" class="c-key" /><ui:Label text="Left stick / L3" class="c-pad" /></ui:VisualElement>
+                <ui:VisualElement class="control-row"><ui:Label text="Camera" class="c-action" /><ui:Label text="Mouse" class="c-key" /><ui:Label text="Right stick" class="c-pad" /></ui:VisualElement>
+                <ui:VisualElement class="control-row"><ui:Label text="Jump" class="c-action" /><ui:Label text="Space" class="c-key" /><ui:Label text="A" class="c-pad" /></ui:VisualElement>
+                <ui:VisualElement class="control-row"><ui:Label text="Attack (3-hit combo)" class="c-action" /><ui:Label text="Left mouse" class="c-key" /><ui:Label text="X" class="c-pad" /></ui:VisualElement>
+                <ui:VisualElement class="control-row"><ui:Label text="Dash (last instant = bullet-time)" class="c-action" /><ui:Label text="Ctrl" class="c-key" /><ui:Label text="B" class="c-pad" /></ui:VisualElement>
+                <ui:VisualElement class="control-row"><ui:Label text="Stances: Fire / Ice / Lightning" class="c-action" /><ui:Label text="1 / 2 / 3" class="c-key" /><ui:Label text="D-pad left / up / right" class="c-pad" /></ui:VisualElement>
+                <ui:VisualElement class="control-row"><ui:Label text="Rewind 3 s (half meter)" class="c-action" /><ui:Label text="R" class="c-key" /><ui:Label text="RB" class="c-pad" /></ui:VisualElement>
+                <ui:VisualElement class="control-row"><ui:Label text="Interact / Potion" class="c-action" /><ui:Label text="E / Q" class="c-key" /><ui:Label text="Y" class="c-pad" /></ui:VisualElement>
+                <ui:VisualElement class="control-row"><ui:Label text="Pause / Skip cutscene" class="c-action" /><ui:Label text="Esc" class="c-key" /><ui:Label text="Start" class="c-pad" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="Hit enemies with the element they are weak to (shown above them). In the Chrono Rift, pick one of three upgrades after every wave. Death ends the run." class="how-to-note" />
+            <ui:Button name="how-to-back" text="BACK" class="neon-button" />
         </ui:VisualElement>
         <ui:Label name="status" text="" class="status" />
         <ui:Label name="version" text="v1.0" class="version" />

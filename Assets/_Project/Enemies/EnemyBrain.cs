@@ -23,6 +23,18 @@ public class EnemyBrain : MonoBehaviour
     public bool IsAttacking => fsm.Current == attackState;
     public bool SeesPlayer => seesPlayer;
 
+    // Chrono Rift: always knows where Kael is (no patrol, no losing him)
+    public bool Hunt { get; set; }
+    public float SpeedMultiplier { get; set; } = 1f;
+
+    // Spawned enemies get their scene references before Awake runs (the
+    // spawner instantiates them under an inactive parent)
+    public void Init(Health player, AttackTokens attackTokens)
+    {
+        playerHealth = player;
+        tokens = attackTokens;
+    }
+
     private NavMeshAgent agent;
     private EnemyClock clock;   // локальное время: замедление, заморозка, bullet-time
     private Transform player;
@@ -41,12 +53,12 @@ public class EnemyBrain : MonoBehaviour
         home = transform.position;
 
         patrol = new FuncState(
-            enter: () => { Disengage(); clock.BaseMoveSpeed = patrolSpeed;
+            enter: () => { Disengage(); clock.BaseMoveSpeed = patrolSpeed * SpeedMultiplier;
                            GoToWaypoint(); },
             tick: _ => { if (Arrived()) NextWaypoint(); });
 
         var chase = new FuncState(
-            enter: () => { Engage(); clock.BaseMoveSpeed = chaseSpeed; },
+            enter: () => { Engage(); clock.BaseMoveSpeed = chaseSpeed * SpeedMultiplier; },
             tick: dt => ChaseTick(dt));
 
         var attack = attackState = new FuncState(
@@ -60,7 +72,7 @@ public class EnemyBrain : MonoBehaviour
             tick: dt => searchTimer -= dt);
 
         var returnHome = new FuncState(
-            enter: () => { clock.BaseMoveSpeed = patrolSpeed; GoToWaypoint(); });
+            enter: () => { clock.BaseMoveSpeed = patrolSpeed * SpeedMultiplier; GoToWaypoint(); });
 
         fsm = new StateMachine();
         fsm.AddTransition(patrol, chase, () => seesPlayer);
@@ -85,7 +97,7 @@ public class EnemyBrain : MonoBehaviour
 
     void Update()
     {
-        seesPlayer = playerHealth.IsAlive && vision.CanSee(player);
+        seesPlayer = playerHealth.IsAlive && (Hunt || vision.CanSee(player));
         if (seesPlayer) lastSeen = player.position;
         if (clock.Scale <= 0f) return;   // заморожен или время остановлено
         fsm.Tick(clock.DeltaTime);

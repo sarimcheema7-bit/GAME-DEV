@@ -84,11 +84,7 @@ public static class StorySetup
         AssetDatabase.SaveAssets();
 
         CreateMainMenuScene();
-        EditorBuildSettings.scenes = new[]
-        {
-            new EditorBuildSettingsScene(MenuScenePath, true),
-            new EditorBuildSettingsScene(ScenePath, true),
-        };
+        RiftSetup.UpdateBuildScenes();
         EditorSceneManager.OpenScene(ScenePath);
         Debug.Log("ChronoBlade Phase 3.5 setup done");
     }

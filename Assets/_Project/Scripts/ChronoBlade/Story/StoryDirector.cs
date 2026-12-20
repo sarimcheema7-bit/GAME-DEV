@@ -75,7 +75,6 @@ public class StoryDirector : MonoBehaviour, ISaveable
     public bool Complete => state.complete;
     public string Objective { get; private set; } = "";
 
-    public static event Action<string> ObjectiveChanged;
     public event Action LogsChanged;
 
     void Awake() => Instance = this;
@@ -322,7 +321,7 @@ public class StoryDirector : MonoBehaviour, ISaveable
     {
         Objective = text ?? "";
         echo.Objective = target;
-        ObjectiveChanged?.Invoke(Objective);
+        ObjectiveText.Set(Objective);
     }
 
     private static Transform Target(Transform[] list, int i) =>

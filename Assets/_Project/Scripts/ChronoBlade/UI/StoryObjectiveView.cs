@@ -17,12 +17,11 @@ public class StoryObjectiveView : MonoBehaviour
 
     void OnEnable()
     {
-        StoryDirector.ObjectiveChanged += Show;
-        // StoryDirector may not exist yet: start empty, it sets the objective later
-        Show(StoryDirector.Instance != null ? StoryDirector.Instance.Objective : "");
+        ObjectiveText.Changed += Show;
+        Show(ObjectiveText.Current);
     }
 
-    void OnDisable() => StoryDirector.ObjectiveChanged -= Show;
+    void OnDisable() => ObjectiveText.Changed -= Show;
 
     private void Show(string text)
     {

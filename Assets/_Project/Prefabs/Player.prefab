@@ -213,7 +213,7 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
---- !u!1001 &42436714415478624
+--- !u!1001 &7772766278019368439
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -270,15 +270,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc9dd2f59a855ff4293684e3174fddb4, type: 3}
---- !u!4 &2097187272091316594 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2129207848726586898, guid: dc9dd2f59a855ff4293684e3174fddb4, type: 3}
-  m_PrefabInstance: {fileID: 42436714415478624}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &4971181693620025288 stripped
+--- !u!198 &3437800269519578463 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4930294384631357608, guid: dc9dd2f59a855ff4293684e3174fddb4, type: 3}
-  m_PrefabInstance: {fileID: 42436714415478624}
+  m_PrefabInstance: {fileID: 7772766278019368439}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8525911123506537445 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2129207848726586898, guid: dc9dd2f59a855ff4293684e3174fddb4, type: 3}
+  m_PrefabInstance: {fileID: 7772766278019368439}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7993627191032793401
 PrefabInstance:
@@ -712,7 +712,7 @@ PrefabInstance:
       addedObject: {fileID: 2126707812065397455}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2097187272091316594}
+      addedObject: {fileID: 8525911123506537445}
     - targetCorrespondingSourceObject: {fileID: 3746459707774697467, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5140909190436503541}
@@ -1430,7 +1430,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Ruins.Gameplay::RewindTrailFx
   rewind: {fileID: 7764553250166538459}
-  trail: {fileID: 4971181693620025288}
+  trail: {fileID: 3437800269519578463}
 --- !u!4 &7594662067371814610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}

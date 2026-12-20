@@ -39,6 +39,7 @@ public static class CoverageSetup
         BuildScore(ev);
         var crateMat = EmissiveLit("Neon_Crate", Magenta, 2.5f, 0.35f);
         PlaceProps(crateMat);
+        BuildProBuilderPieces();
 
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveOpenScenes();
@@ -305,6 +306,31 @@ public static class CoverageSetup
 
         var juice = Object.FindAnyObjectByType<JuiceHooks>(FindObjectsInactive.Include);
         Set(juice, "roarVfx", VfxPrefabs.RoarShockwave);
+    }
+
+    // ================================================================ ProBuilder
+    // Altar daises in each Shard's colour and the Hollow King's throne, then a
+    // NavMesh rebake so enemies walk around (and up onto) the new geometry
+    private const string RuinsNavMesh = "Assets/_Project/Scenes/Ruins/NavMesh-Level.asset";
+
+    private static void BuildProBuilderPieces()
+    {
+        var level = SceneObject("Level").transform;
+        var root = ProBuilderShapes.Group(level, ProBuilderShapes.Root);
+        foreach (var shard in Object.FindObjectsByType<ShardPickup>())
+            ProBuilderShapes.AltarDais(root, shard.Altar.transform.position, "Dais_" + shard.Altar.name,
+                                       shard.Element.neonMaterial);
+        var boss = Object.FindAnyObjectByType<BossController>(FindObjectsInactive.Include);
+        ProBuilderShapes.ThronePlatform(root, new Vector3(boss.transform.position.x, 0.05f, 31.3f),
+                                        EmissiveLit("Neon_Magenta", Magenta, 4f));
+
+        var surface = level.GetComponent<Unity.AI.Navigation.NavMeshSurface>();
+        surface.RemoveData();
+        surface.navMeshData = null;
+        surface.BuildNavMesh();
+        AssetDatabase.DeleteAsset(RuinsNavMesh);
+        AssetDatabase.CreateAsset(surface.navMeshData, RuinsNavMesh);
+        EditorUtility.SetDirty(surface);
     }
 
     // ================================================================ story + score

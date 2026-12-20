@@ -155,7 +155,7 @@ public static class RiftSetup
         foreach (var n in new[] { "Shrines", "Items", "Altars", "Lever", "Sanctum", "Enemies", "BossArena" })
             DestroyChild(gameplay, n);
         var level = SceneObject("Level").transform;
-        foreach (var n in new[] { "Floors", "Walls", "Decor", "Nature", "Gates", "NeonAccents" })
+        foreach (var n in new[] { "Floors", "Walls", "Decor", "Nature", "Gates", "NeonAccents", ProBuilderShapes.Root })
             DestroyChild(level, n);
         DestroyChild(SceneObject("--- Systems ---").transform, "GameStart");
         foreach (var root in new[] { "--- Story ---", "--- Cinematics ---" })
@@ -222,12 +222,9 @@ public static class RiftSetup
             }
         }
 
-        // Corner pillars and four pillars around the centre (cover from the boss)
+        // Corner pillars (the cover pillars around the centre are ProBuilder, below)
         foreach (var c in new[] { new Vector2(-1, -1), new Vector2(-1, 1), new Vector2(1, -1), new Vector2(1, 1) })
-        {
             Piece("pillar", decor, new Vector3(c.x * (Half - 0.8f), 0f, c.y * (Half - 0.8f)), 0f);
-            Piece("pillar_decorated", decor, new Vector3(c.x * 7.5f, 0f, c.y * 7.5f), c.x * c.y > 0 ? 45f : -45f);
-        }
 
         // Neon: a strip along the foot of every wall, and a square inlay
         var magenta = EmissiveLit("Neon_Magenta", Magenta, 4f);
@@ -243,6 +240,14 @@ public static class RiftSetup
             inlay.transform.SetPositionAndRotation(rot * new Vector3(0f, 0.1f, 11f), rot);
             inlay.transform.localScale = new Vector3(22.1f, 0.02f, 0.1f);
         }
+        // ProBuilder: octagonal cover pillars around the centre and a step around the core seal
+        for (int i = 0; i < 4; i++)
+        {
+            var c = Quaternion.Euler(0f, 45f + i * 90f, 0f) * new Vector3(0f, 0f, 10.6f);
+            ProBuilderShapes.RiftPillar(decor, c, i % 2 == 0 ? cyan : magenta);
+        }
+        ProBuilderShapes.RiftDais(decor, magenta);
+
         var core = NeonPrimitive(PrimitiveType.Cylinder, "CoreSeal", neon, magenta);
         core.transform.position = new Vector3(0f, 0.05f, 0f);
         core.transform.localScale = new Vector3(2.4f, 0.01f, 2.4f);

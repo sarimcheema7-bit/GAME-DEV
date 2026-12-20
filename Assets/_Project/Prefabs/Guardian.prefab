@@ -1349,6 +1349,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6349ea302288544d28f26574804d80f9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6186955547075839852}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6349ea302288544d28f26574804d80f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8742675861393943584}
   m_SourcePrefab: {fileID: 100100000, guid: 6349ea302288544d28f26574804d80f9, type: 3}
 --- !u!137 &1030344226575231700 stripped
 SkinnedMeshRenderer:
@@ -1567,6 +1570,7 @@ MonoBehaviour:
     phase: 2
   phase2Threshold: 0.5
   phase2SpeedUp: 1.25
+  transitionTime: 2
   vulnerableDamage: 1.5
   armoredDamage: 0.4
 --- !u!114 &6877235982605112035
@@ -1744,6 +1748,20 @@ MonoBehaviour:
   bossName: THE HOLLOW KING
   phase1Weakness: 3
   phase2Weakness: 1
+--- !u!114 &8742675861393943584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5626611400945962814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80ce799cfbe422d47b29b3337d57c290, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ruins.Gameplay::RaiseOnDeath
+  health: {fileID: 3645490646505797525}
+  channel: {fileID: 11400000, guid: f20b9356e323c0e43ac5ca9cb31794f5, type: 2}
 --- !u!137 &5712217844135806201 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: -8245797010387634538, guid: 6349ea302288544d28f26574804d80f9, type: 3}

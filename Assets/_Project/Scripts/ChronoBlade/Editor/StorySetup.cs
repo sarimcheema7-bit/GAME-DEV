@@ -631,36 +631,13 @@ public static class StorySetup
         return t;
     }
 
+    // UI Toolkit credits roll (Credits.uxml) above everything
     private static CreditsRoll Credits()
     {
-        var panel = new GameObject("Credits", typeof(RectTransform), typeof(Image), typeof(CanvasGroup))
-            .transform as RectTransform;
-        panel.SetParent(cinematicUI, false);
-        panel.anchorMin = Vector2.zero;
-        panel.anchorMax = Vector2.one;
-        panel.offsetMin = panel.offsetMax = Vector2.zero;
-        panel.GetComponent<Image>().color = new Color(0.01f, 0f, 0.03f, 0.95f);
-
-        var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D)).transform as RectTransform;
-        viewport.SetParent(panel, false);
-        viewport.anchorMin = Vector2.zero;
-        viewport.anchorMax = Vector2.one;
-        viewport.offsetMin = viewport.offsetMax = Vector2.zero;
-
-        var text = NeonSetup.Label(viewport, "Content", font, 38f, Color.white, Vector2.zero);
-        var rt = text.rectTransform;
-        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
-        rt.pivot = new Vector2(0.5f, 1f);
-        rt.sizeDelta = new Vector2(1400f, 100f);
-        text.textWrappingMode = TextWrappingModes.Normal;
-        text.text = StoryContent.Credits;
-        text.lineSpacing = 12f;
-        var fitter = text.gameObject.AddComponent<ContentSizeFitter>();
-        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-        var roll = panel.gameObject.AddComponent<CreditsRoll>();
-        Set(roll, "group", panel.GetComponent<CanvasGroup>());
-        Set(roll, "content", rt);
+        var doc = UiDocument(SceneObject("--- UI ---").transform, "CreditsUI", "Credits");
+        var roll = doc.gameObject.AddComponent<CreditsRoll>();
+        Set(roll, "document", doc);
+        Set(roll, "credits", StoryContent.Credits);
         return roll;
     }
 

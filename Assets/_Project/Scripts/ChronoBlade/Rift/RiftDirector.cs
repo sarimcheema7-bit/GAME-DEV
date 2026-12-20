@@ -19,7 +19,6 @@ public class RiftDirector : MonoBehaviour
     [SerializeField] private Transform enemiesRoot;
     [SerializeField] private float introDelay = 3f;
     [SerializeField] private float waveTitleDelay = 1.6f;
-    [SerializeField] private int startPotions = 2;
 
     [Header("Player")]
     [SerializeField] private Health playerHealth;
@@ -37,12 +36,17 @@ public class RiftDirector : MonoBehaviour
     [SerializeField] private BossController boss;
     [SerializeField] private CanvasGroup bossBar;
 
+    [Header("Events")]
+    [Tooltip("Raised after each cleared wave (payload: the WaveDefinition)")]
+    [SerializeField] private GameEvent waveCleared;
+
     [Header("UI")]
     [SerializeField] private UpgradeCardsView cards;
     [SerializeField] private RiftSummaryView summary;
 
     private readonly HashSet<Health> alive = new();
-    private Transform spawnHolder;   // inactive: spawned enemies wait here for Init
+    private EnemyPool pool;
+    private readonly HashSet<Health> watched = new();   // Died subscribed once per (pooled) enemy
     private int wave, toSpawn, wavesCleared, kills, perfectDodges, nextPortal;
     private float damage, runTime;
     private bool running, over;
@@ -52,9 +56,8 @@ public class RiftDirector : MonoBehaviour
 
     void Awake()
     {
-        spawnHolder = new GameObject("SpawnHolder").transform;
-        spawnHolder.SetParent(transform, false);
-        spawnHolder.gameObject.SetActive(false);
+        pool = new GameObject("EnemyPool").AddComponent<EnemyPool>();
+        pool.transform.SetParent(transform, false);
     }
 
     void OnEnable()
@@ -80,7 +83,8 @@ public class RiftDirector : MonoBehaviour
         rewind.Unlocked = true;
         dodge.enabled = true;
         respawn.enabled = false;
-        if (potion != null && startPotions > 0) inventory.Inventory.TryAdd(potion, startPotions);
+        int potions = Difficulty.Current.startPotions;
+        if (potion != null && potions > 0) inventory.Inventory.TryAdd(potion, potions);
         boss.gameObject.SetActive(false);
         bossBar.alpha = 0f;
         ObjectiveText.Set("");
@@ -111,6 +115,7 @@ public class RiftDirector : MonoBehaviour
             if (over) yield break;
 
             wavesCleared = wave;
+            if (waveCleared != null) waveCleared.Raise(def);
             if (i == waves.Length - 1) break;
             Toast.Show($"Wave {wave} cleared");
             yield return new WaitForSeconds(1f);
@@ -121,7 +126,8 @@ public class RiftDirector : MonoBehaviour
 
     private IEnumerator SpawnWave(WaveDefinition def)
     {
-        float scale = RiftRules.HealthScale(wave);
+        var difficulty = Difficulty.Current;
+        float scale = RiftRules.HealthScale(wave, difficulty.riftHealthPerWave) * difficulty.enemyHealth;
         if (def.boss) SpawnBoss(scale);
         foreach (var group in def.groups)
             for (int n = 0; n < group.count && !over; n++)
@@ -140,16 +146,14 @@ public class RiftDirector : MonoBehaviour
         toCentre.y = 0f;
         var rot = toCentre.sqrMagnitude > 0.01f ? Quaternion.LookRotation(toCentre) : Quaternion.identity;
 
-        // Under the inactive holder Awake waits, so the brain gets its scene
-        // references first
-        var go = Instantiate(prefab, pos, rot, spawnHolder);
-        if (go.TryGetComponent(out EnemyBrain brain))
+        // Pooled: the brain gets its scene references before it wakes
+        var go = pool.Spawn(prefab, pos, rot, enemiesRoot, e =>
         {
+            if (!e.TryGetComponent(out EnemyBrain brain)) return;
             brain.Init(playerHealth, tokens);
             brain.Hunt = true;
             brain.SpeedMultiplier = speed;
-        }
-        go.transform.SetParent(enemiesRoot, true);
+        });
         portal.Flare();
         Track(go.GetComponent<Health>(), healthScale);
     }
@@ -166,10 +170,11 @@ public class RiftDirector : MonoBehaviour
     {
         toSpawn--;
         if (h == null) { UpdateHud(); return; }
-        h.SetMax(h.Max * healthScale);
+        float baseMax = h.TryGetComponent(out PooledEnemy pooled) ? pooled.BaseMaxHealth : h.Max;
+        h.SetMax(baseMax * healthScale);
         h.ResetFull();
         alive.Add(h);
-        h.Died += () => OnEnemyDied(h);
+        if (watched.Add(h)) h.Died += () => OnEnemyDied(h);
         UpdateHud();
     }
 
@@ -236,8 +241,8 @@ public class RiftDirector : MonoBehaviour
         }
 
         SetModal(true);
-        summary.RunAgain.onClick.AddListener(RunAgain);
-        summary.MainMenu.onClick.AddListener(ToMainMenu);
+        summary.RunAgain += RunAgain;
+        summary.MainMenu += ToMainMenu;
         summary.Show(new RiftSummaryView.Stats
         {
             victory = victory,

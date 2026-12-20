@@ -55,7 +55,7 @@ public class EnemyAttack : MonoBehaviour
             if (!hits[i].TryGetComponent(out IDamageable target)) continue;
             if (!hitThisSwing.Add(target)) continue;
             Vector3 point = hits[i].ClosestPoint(hitPoint.position);
-            target.TakeDamage(damage, point);
+            target.TakeDamage(damage * Difficulty.Current.enemyDamage, point);
         }
     }
 

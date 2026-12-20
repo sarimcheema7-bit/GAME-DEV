@@ -2,54 +2,66 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
-// Scrolling credits over a dark panel; any skip input ends them early
+// Scrolling credits (UI Toolkit, Credits.uxml) over a dark screen; any skip
+// input ends them early
 public class CreditsRoll : MonoBehaviour
 {
-    [SerializeField] private CanvasGroup group;
-    [SerializeField] private RectTransform content;
-    [Tooltip("Scroll speed, px per second")]
+    [SerializeField] private UIDocument document;
+    [TextArea(6, 20)]
+    [SerializeField] private string credits = "";
+    [Tooltip("Scroll speed, px per second (panel units)")]
     [SerializeField] private float speed = 90f;
     [Tooltip("Fade in/out time, s")]
     [SerializeField] private float fade = 1f;
 
     private InputAction skip, submit;
+    private VisualElement root, content;
 
-    void Awake()
+    void Start()
     {
-        group.alpha = 0f;
-        group.blocksRaycasts = false;
         skip = InputSystem.actions.FindAction("Player/Pause");
         submit = InputSystem.actions.FindAction("Player/Interact");
+        root = document.rootVisualElement.Q("credits-root");
+        content = root.Q("credits-content");
+        var text = new Label(credits) { enableRichText = true };
+        text.AddToClassList("credits-line");
+        content.Add(text);
+        root.AddToClassList("hidden");
     }
 
     public void Play(Action done) => StartCoroutine(Run(done));
 
     private IEnumerator Run(Action done)
     {
-        // Content hangs from its top edge on the bottom of the screen: start just
-        // out of sight, stop with the last line at mid-screen
-        float height = ((RectTransform)content.parent).rect.height;
-        content.anchoredPosition = Vector2.zero;
-        float end = content.rect.height + height * 0.5f;
+        root.style.opacity = 0f;
+        root.RemoveFromClassList("hidden");
+        yield return null;   // one frame for layout
+        // start just below the screen, stop with the last line at mid-screen
+        float height = root.layout.height;
+        float y = height;
+        float end = -content.layout.height + height * 0.5f;
+        content.style.top = y;
 
         for (float t = 0f; t < fade; t += Time.unscaledDeltaTime)
         {
-            group.alpha = t / fade;
+            root.style.opacity = t / fade;
             yield return null;
         }
-        group.alpha = 1f;
+        root.style.opacity = 1f;
 
-        while (content.anchoredPosition.y < end)
+        while (y > end)
         {
             if (skip.WasPressedThisFrame() || submit.WasPressedThisFrame()) break;
-            content.anchoredPosition += Vector2.up * (speed * Time.unscaledDeltaTime);
+            y -= speed * Time.unscaledDeltaTime;
+            content.style.top = y;
             yield return null;
         }
 
         for (float t = 0f; t < fade; t += Time.unscaledDeltaTime)
         {
-            group.alpha = 1f - t / fade;
+            root.style.opacity = 1f - t / fade;
             yield return null;
         }
         done?.Invoke();

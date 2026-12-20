@@ -3,8 +3,8 @@ public static class RiftRules
 {
     public const float HealthPerWave = 0.08f;
 
-    // wave is 1-based: wave 1 = ×1, wave 6 = ×1.4
-    public static float HealthScale(int wave) => 1f + HealthPerWave * (wave - 1);
+    // wave is 1-based: wave 1 = ×1, wave 6 = ×1.4 (Normal difficulty)
+    public static float HealthScale(int wave, float perWave = HealthPerWave) => 1f + perWave * (wave - 1);
 
     // Best run: more waves cleared wins; at equal waves (a full clear) the
     // faster time wins. A time of 0 means "no full clear yet".

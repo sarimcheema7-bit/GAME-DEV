@@ -20,3 +20,4 @@ MonoBehaviour:
   intro: {fileID: 0}
   shardLines: {fileID: 0}
   shard: 0
+  parScore: 0

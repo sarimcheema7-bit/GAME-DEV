@@ -11,6 +11,7 @@ public static class RunAllSetup
         TimeSetup.Run();
         StorySetup.Run();
         PolishSetup.Run();
+        CoverageSetup.Run();
         RiftSetup.Run();   // copies Ruins, so it comes last
     }
 }

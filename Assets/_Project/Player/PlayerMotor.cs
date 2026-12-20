@@ -164,6 +164,13 @@ public class PlayerMotor : MonoBehaviour
     // Толчок, который затухает с ускорением, — рывок при ударе
     public void Nudge(Vector3 velocity) => planarVelocity = velocity;
 
+    // Jump pads: an upward launch (the CharacterController has no rigidbody to push)
+    public void Launch(float upSpeed, Vector3 planar)
+    {
+        verticalVelocity = upSpeed;
+        planarVelocity = planar;
+    }
+
     public void Teleport(Vector3 position, Quaternion rotation)
     {
         controller.enabled = false;   // иначе контроллер «откатит» позицию

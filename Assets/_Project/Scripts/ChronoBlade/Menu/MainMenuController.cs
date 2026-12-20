@@ -14,7 +14,7 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private float pulseSpeed = 2.4f;
 
     private Button continueButton, riftButton;
-    private VisualElement main, settings, howTo, titleBlock;
+    private VisualElement main, settings, howTo, titleBlock, difficulty;
     private Label title, status;
 
     void OnEnable()
@@ -44,6 +44,21 @@ public class MainMenuController : MonoBehaviour
         root.Q<Button>("how-to-back").clicked += () => ShowHowTo(false);
         root.Q<Label>("best").text = GameLaunch.RiftUnlocked ? RiftDirector.BestText() : "";
         root.Q<Button>("quit").clicked += Quit;
+
+        difficulty = root.Q("difficulty-panel");
+        for (int i = 0; i < Difficulty.Names.Length; i++)
+        {
+            int index = i;
+            var b = difficulty.Q<Button>("diff-" + Difficulty.Names[i].ToLowerInvariant());
+            b.clicked += () => PickDifficulty(index);
+            b.RegisterCallback<FocusInEvent>(_ => ShowDifficultyInfo(index));
+            b.RegisterCallback<PointerEnterEvent>(_ => ShowDifficultyInfo(index));
+        }
+        difficulty.Q<Button>("difficulty-back").clicked += CloseDifficulty;
+
+        var feedback = root.Q("feedback-panel");
+        root.Q<Button>("feedback").clicked += () => ShowPanel(feedback, true);
+        FeedbackForm.Bind(feedback, () => { ShowPanel(feedback, false); main.Q<Button>("feedback").Focus(); });
 
         SettingsPanel.Bind(settings);
         var debug = root.Q<Toggle>("rift-debug");
@@ -79,11 +94,11 @@ public class MainMenuController : MonoBehaviour
         SceneManager.LoadScene(GameLaunch.StoryScene);
     }
 
-    private void NewStory()
+    private void NewStory() => AskDifficulty("NEW STORY", () =>
     {
         GameLaunch.Mode = LaunchMode.NewStory;
         SceneManager.LoadScene(GameLaunch.StoryScene);
-    }
+    });
 
     private void Rift()
     {
@@ -97,7 +112,40 @@ public class MainMenuController : MonoBehaviour
             status.text = "The Chrono Rift is not built yet.";
             return;
         }
-        SceneManager.LoadScene(riftScene);
+        AskDifficulty("CHRONO RIFT", () => SceneManager.LoadScene(riftScene));
+    }
+
+    // --- difficulty (New Story and a new Rift run) ---
+    private System.Action launch;
+
+    private void AskDifficulty(string heading, System.Action start)
+    {
+        launch = start;
+        difficulty.Q<Label>("difficulty-title").text = heading;
+        main.EnableInClassList("hidden", true);
+        titleBlock.EnableInClassList("hidden", true);
+        difficulty.EnableInClassList("hidden", false);
+        status.text = "";
+        var current = difficulty.Q<Button>("diff-" + Difficulty.Names[Difficulty.Index].ToLowerInvariant());
+        current.Focus();
+        ShowDifficultyInfo(Difficulty.Index);
+    }
+
+    private void ShowDifficultyInfo(int index) =>
+        difficulty.Q<Label>("difficulty-info").text = Difficulty.Load(index).description;
+
+    private void PickDifficulty(int index)
+    {
+        Difficulty.Index = index;
+        launch?.Invoke();
+    }
+
+    private void CloseDifficulty()
+    {
+        difficulty.EnableInClassList("hidden", true);
+        main.EnableInClassList("hidden", false);
+        titleBlock.EnableInClassList("hidden", false);
+        main.Q<Button>("new-story").Focus();
     }
 
     private void ShowSettings(bool show)
@@ -107,6 +155,15 @@ public class MainMenuController : MonoBehaviour
         status.text = "";
         if (show) settings.Q<Slider>("master").Focus();
         else main.Q<Button>("settings").Focus();
+    }
+
+    private void ShowPanel(VisualElement panel, bool show)
+    {
+        panel.EnableInClassList("hidden", !show);
+        main.EnableInClassList("hidden", show);
+        titleBlock.EnableInClassList("hidden", show);
+        status.text = "";
+        if (show) panel.Q<TextField>()?.Focus();
     }
 
     private void ShowHowTo(bool show)

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyHitReaction : MonoBehaviour
+public class EnemyHitReaction : MonoBehaviour, IPoolable
 {
     private static readonly int HitId = Animator.StringToHash("Hit");
     private static readonly int DeadId = Animator.StringToHash("Dead");
@@ -55,6 +55,25 @@ public class EnemyHitReaction : MonoBehaviour
         foreach (var drop in dropOnDeath)
             Instantiate(drop, transform.position + Vector3.up,
                         Quaternion.identity);
-        Destroy(gameObject, 4f);
+        // pooled enemies (Chrono Rift) go back to their pool instead
+        if (TryGetComponent(out PooledEnemy pooled)) StartCoroutine(ReleaseLater(pooled));
+        else Destroy(gameObject, 4f);
+    }
+
+    private System.Collections.IEnumerator ReleaseLater(PooledEnemy pooled)
+    {
+        yield return new WaitForSeconds(4f);
+        pooled.Release();
+    }
+
+    // Back from the pool: undo what dying switched off
+    public void OnSpawn()
+    {
+        brain.enabled = true;
+        agent.enabled = true;
+        foreach (var c in GetComponentsInChildren<Collider>(true)) c.enabled = true;
+        animator.Rebind();
+        animator.SetBool(DeadId, false);
+        animator.Update(0f);
     }
 }

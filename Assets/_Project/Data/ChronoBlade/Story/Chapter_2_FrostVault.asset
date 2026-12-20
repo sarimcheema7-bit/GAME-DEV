@@ -20,3 +20,4 @@ MonoBehaviour:
   intro: {fileID: 11400000, guid: 21d98a9329955384186a4f910e5e04fe, type: 2}
   shardLines: {fileID: 11400000, guid: f667ce1cf933f144dab60ed20edac0d0, type: 2}
   shard: 2
+  parScore: 1800

@@ -21,4 +21,6 @@ public class ChapterDefinition : ScriptableObject
     public DialogueSequence shardLines;
     [Tooltip("The Shard found in this chapter (None for the others)")]
     public Element shard = Element.None;
+    [Tooltip("Chapter score for an S rank (0 = no results screen)")]
+    public int parScore;
 }

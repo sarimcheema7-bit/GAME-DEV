@@ -1,12 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
-// Victory / Run Over screen: run stats, the cards taken, the best run,
-// Run Again and Main Menu
+// Victory / Run Over screen (UI Toolkit, RiftSummary.uxml): run stats, the
+// cards taken, the best run, Run Again and Main Menu
 public class RiftSummaryView : MonoBehaviour
 {
     public struct Stats
@@ -18,73 +17,66 @@ public class RiftSummaryView : MonoBehaviour
         public string best;
     }
 
-    [SerializeField] private CanvasGroup group;
-    [SerializeField] private TMP_Text title;
-    [SerializeField] private TMP_Text statsLabel;
-    [SerializeField] private TMP_Text bestLabel;
-    [SerializeField] private RectTransform cardRow;
-    [SerializeField] private Image cardIconTemplate;
-    [SerializeField] private Button runAgain;
-    [SerializeField] private Button mainMenu;
-    [SerializeField] private Color victoryColor = new(0f, 0.9f, 1f);
-    [SerializeField] private Color defeatColor = new(1f, 0.17f, 0.84f);
+    [SerializeField] private UIDocument document;
 
-    public Button RunAgain => runAgain;
-    public Button MainMenu => mainMenu;
+    private VisualElement root;
 
-    void Awake()
+    public event Action RunAgain, MainMenu;
+
+    void Start()
     {
-        group.alpha = 0f;
-        group.interactable = group.blocksRaycasts = false;
-        cardIconTemplate.gameObject.SetActive(false);
-        gameObject.SetActive(false);
+        root = document.rootVisualElement.Q("summary-root");
+        root.Q<Button>("run-again").clicked += () => RunAgain?.Invoke();
+        root.Q<Button>("summary-menu").clicked += () => MainMenu?.Invoke();
+        root.AddToClassList("hidden");
     }
 
     public void Show(Stats s, IReadOnlyList<UpgradeDefinition> cards)
     {
+        var title = root.Q<Label>("summary-title");
         title.text = s.victory ? "VICTORY" : "RUN OVER";
-        title.color = s.victory ? victoryColor : defeatColor;
-        statsLabel.text =
-            $"Waves cleared    <color=#FFFFFF>{s.wavesCleared} / {s.totalWaves}</color>\n" +
-            $"Kills    <color=#FFFFFF>{s.kills}</color>\n" +
-            $"Damage dealt    <color=#FFFFFF>{Mathf.RoundToInt(s.damage)}</color>\n" +
-            $"Perfect dodges    <color=#FFFFFF>{s.perfectDodges}</color>\n" +
-            $"Time    <color=#FFFFFF>{RiftRules.FormatTime(s.time)}</color>";
-        bestLabel.text = (s.newBest ? "<color=#FFD21A>NEW BEST!</color>   " : "") + s.best;
+        title.EnableInClassList("victory", s.victory);
+        title.EnableInClassList("defeat", !s.victory);
+        root.Q<Label>("summary-stats").text =
+            $"Waves cleared   {s.wavesCleared} / {s.totalWaves}\n" +
+            $"Kills   {s.kills}\n" +
+            $"Damage dealt   {Mathf.RoundToInt(s.damage)}\n" +
+            $"Perfect dodges   {s.perfectDodges}\n" +
+            $"Time   {RiftRules.FormatTime(s.time)}";
+        root.Q<Label>("summary-best").text = (s.newBest ? "NEW BEST!   " : "") + s.best;
 
-        foreach (Transform c in cardRow)
-            if (c != cardIconTemplate.transform) Destroy(c.gameObject);
+        var row = root.Q("summary-cards");
+        row.Clear();
         foreach (var card in cards)
         {
-            var icon = Instantiate(cardIconTemplate, cardRow);
-            icon.gameObject.SetActive(true);
-            icon.color = card.color;
-            var label = icon.GetComponentInChildren<TMP_Text>();
-            if (label != null) label.text = Initials(card.displayName);
+            var icon = new VisualElement();
+            icon.AddToClassList("summary-card");
+            icon.style.backgroundColor = card.color;
+            icon.tooltip = card.displayName;
+            icon.Add(new Label(Initials(card.displayName)));
+            row.Add(icon);
         }
 
-        gameObject.SetActive(true);
+        root.style.opacity = 0f;
+        root.RemoveFromClassList("hidden");
         StartCoroutine(FadeIn());
     }
 
     private IEnumerator FadeIn()
     {
-        group.blocksRaycasts = true;
         for (float t = 0f; t < 0.6f; t += Time.unscaledDeltaTime)
         {
-            group.alpha = t / 0.6f;
+            root.style.opacity = t / 0.6f;
             yield return null;
         }
-        group.alpha = 1f;
-        group.interactable = true;
-        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(runAgain.gameObject);
+        root.style.opacity = 1f;
+        root.Q<Button>("run-again").Focus();
     }
 
     private static string Initials(string name)
     {
-        var parts = name.Split(' ');
         string s = "";
-        foreach (var p in parts) if (p.Length > 0) s += char.ToUpperInvariant(p[0]);
+        foreach (var p in name.Split(' ')) if (p.Length > 0) s += char.ToUpperInvariant(p[0]);
         return s.Length > 2 ? s.Substring(0, 2) : s;
     }
 }

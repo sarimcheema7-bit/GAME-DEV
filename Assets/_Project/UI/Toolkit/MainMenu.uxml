@@ -12,6 +12,7 @@
             <ui:Button name="rift" text="CHRONO RIFT" class="neon-button" />
             <ui:Button name="how-to" text="HOW TO PLAY" class="neon-button" />
             <ui:Button name="settings" text="SETTINGS" class="neon-button" />
+            <ui:Button name="feedback" text="SEND FEEDBACK" class="neon-button" />
             <ui:Button name="quit" text="QUIT" class="neon-button" />
             <ui:Label name="best" text="" class="best" />
         </ui:VisualElement>
@@ -20,6 +21,23 @@
             <ui:Instance template="Settings" />
             <ui:Toggle name="rift-debug" label="Debug: unlock Chrono Rift" class="neon-toggle" />
             <ui:Button name="settings-back" text="BACK" class="neon-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="difficulty-panel" class="panel hidden">
+            <ui:Label name="difficulty-title" text="DIFFICULTY" class="panel-title" />
+            <ui:Button name="diff-easy" text="EASY" class="neon-button" />
+            <ui:Button name="diff-normal" text="NORMAL" class="neon-button" />
+            <ui:Button name="diff-hard" text="HARD" class="neon-button" />
+            <ui:Label name="difficulty-info" text="" class="how-to-note difficulty-info" />
+            <ui:Button name="difficulty-back" text="BACK" class="neon-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="feedback-panel" class="panel hidden">
+            <ui:Label text="SEND FEEDBACK" class="panel-title" />
+            <ui:SliderInt name="feedback-rating" label="Rating (1-5)" low-value="1" high-value="5" value="4" show-input-field="true" class="neon-slider feedback-rating" />
+            <ui:DropdownField name="feedback-mode" label="I played" class="neon-slider" />
+            <ui:TextField name="feedback-text" multiline="true" placeholder-text="What worked, what didn't, any bugs..." class="feedback-text" />
+            <ui:Label name="feedback-status" text="" class="feedback-status" />
+            <ui:Button name="feedback-send" text="SAVE FEEDBACK" class="neon-button" />
+            <ui:Button name="feedback-back" text="BACK" class="neon-button" />
         </ui:VisualElement>
         <ui:VisualElement name="how-to-panel" class="panel wide hidden">
             <ui:Label text="HOW TO PLAY" class="panel-title" />

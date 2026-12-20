@@ -56,6 +56,68 @@
 .pause-screen { background-color: rgba(4, 2, 16, 0.7); position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .pause-panel { width: 520px; position: relative; }
 .pause-subtitle { font-size: 22px; color: rgb(0, 229, 255); letter-spacing: 8px; -unity-text-align: middle-center; margin-top: -14px; margin-bottom: 18px; }
+.results-panel { width: 760px; position: relative; }
+.results-body { flex-direction: row; justify-content: space-between; align-items: center; margin: 8px 0 18px 0; }
+.results-stats { font-size: 26px; color: rgb(200, 245, 255); -unity-paragraph-spacing: 6px; }
+.results-rank-box { align-items: center; width: 240px; }
+.results-rank-label { font-size: 20px; color: rgb(255, 43, 214); letter-spacing: 10px; }
+.results-rank { font-size: 150px; -unity-font-style: bold; color: rgb(0, 229, 255); }
+.rank-s { color: rgb(255, 210, 26); }
+.rank-a { color: rgb(0, 229, 255); }
+.rank-b { color: rgb(182, 255, 43); }
+.rank-c { color: rgb(255, 43, 214); }
+.results-score { font-size: 24px; color: rgb(255, 255, 255); -unity-text-align: middle-center; }
+.results-total { font-size: 22px; color: rgb(255, 210, 120); -unity-text-align: middle-center; margin: 6px 0 16px 0; }
+/* Chrono Rift upgrade cards */
+.cards-heading { font-size: 54px; color: rgb(255, 43, 214); letter-spacing: 10px; margin-bottom: 30px; }
+.cards-row { flex-direction: row; justify-content: center; }
+.upgrade-card {
+    width: 360px; height: 480px; margin: 0 22px; padding: 28px 22px;
+    align-items: center; justify-content: flex-start;
+    background-color: rgba(8, 3, 26, 0.96);
+    border-width: 3px; border-radius: 6px; border-color: rgba(0, 229, 255, 0.7);
+    transition-duration: 0.14s; transition-property: scale, border-color, background-color;
+}
+.upgrade-card:hover, .upgrade-card:focus { scale: 1.08 1.08; background-color: rgba(30, 8, 60, 0.98); }
+.upgrade-card.rarity-common { border-color: rgba(0, 229, 255, 0.7); }
+.upgrade-card.rarity-rare { border-color: rgba(255, 43, 214, 0.8); }
+.upgrade-card.rarity-epic { border-color: rgba(255, 191, 26, 0.9); }
+.upgrade-card.rarity-common:hover, .upgrade-card.rarity-common:focus { border-color: rgb(120, 245, 255); }
+.upgrade-card.rarity-rare:hover, .upgrade-card.rarity-rare:focus { border-color: rgb(255, 120, 235); }
+.upgrade-card.rarity-epic:hover, .upgrade-card.rarity-epic:focus { border-color: rgb(255, 225, 110); }
+.card-icon { width: 80px; height: 80px; rotate: 45deg; margin: 26px 0 40px 0; transition-duration: 0.3s; transition-property: rotate; }
+.upgrade-card:hover .card-icon, .upgrade-card:focus .card-icon { rotate: 135deg; }
+.card-title { font-size: 32px; -unity-font-style: bold; color: rgb(255, 255, 255); white-space: normal; -unity-text-align: middle-center; }
+.card-rarity { font-size: 18px; letter-spacing: 10px; margin: 6px 0 22px 0; }
+.card-description { font-size: 24px; color: rgb(215, 242, 255); white-space: normal; -unity-text-align: middle-center; }
+.cards-hint { font-size: 20px; color: rgba(205, 242, 255, 0.7); margin-top: 34px; }
+
+/* Chrono Rift run summary */
+.summary-title { font-size: 110px; -unity-font-style: bold; letter-spacing: 18px; }
+.summary-title.victory { color: rgb(0, 229, 255); }
+.summary-title.defeat { color: rgb(255, 43, 214); }
+.summary-stats { font-size: 30px; color: rgb(180, 230, 255); -unity-text-align: middle-center; -unity-paragraph-spacing: 4px; margin: 14px 0; }
+.summary-best { font-size: 26px; color: rgb(255, 43, 214); margin-bottom: 18px; }
+.summary-cards-label { font-size: 20px; color: rgba(205, 242, 255, 0.7); letter-spacing: 6px; }
+.summary-cards { flex-direction: row; justify-content: center; flex-wrap: wrap; max-width: 1300px; margin: 12px 0 26px 0; }
+.summary-card { width: 50px; height: 50px; margin: 8px; rotate: 45deg; align-items: center; justify-content: center; }
+.summary-card Label { rotate: -45deg; font-size: 18px; -unity-font-style: bold; color: rgb(10, 4, 20); }
+.summary-buttons { flex-direction: row; }
+.summary-button { width: 340px; margin: 0 18px; }
+
+/* Credits roll */
+.credits-screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(3, 0, 8, 0.96); overflow: hidden; }
+.credits-content { position: absolute; left: 0; right: 0; align-items: center; }
+.credits-heading { font-size: 30px; color: rgb(255, 43, 214); letter-spacing: 6px; margin-top: 46px; }
+.credits-line { font-size: 30px; color: rgb(255, 255, 255); margin-top: 6px; -unity-text-align: middle-center; }
+.credits-title { font-size: 72px; -unity-font-style: bold; color: rgb(0, 229, 255); letter-spacing: 16px; }
+
+/* Feedback form */
+.feedback-text { min-height: 180px; font-size: 22px; white-space: normal; margin: 10px 0; }
+.feedback-text TextElement { white-space: normal; }
+.feedback-rating { font-size: 22px; color: rgb(200, 245, 255); }
+.feedback-status { font-size: 18px; color: rgb(255, 210, 120); white-space: normal; margin: 6px 0; }
+
 .pause-logs { font-size: 20px; color: rgb(255, 210, 120); -unity-text-align: middle-center; margin-top: 12px; }
 .controls { margin-bottom: 18px; }
 .control-row { flex-direction: row; padding: 6px 0; border-bottom-width: 1px; border-color: rgba(0, 229, 255, 0.15); }

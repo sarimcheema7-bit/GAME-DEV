@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Neon.uss" />
+    <ui:VisualElement name="credits-root" class="credits-screen hidden">
+        <ui:VisualElement name="credits-content" class="credits-content" />
+    </ui:VisualElement>
+</ui:UXML>

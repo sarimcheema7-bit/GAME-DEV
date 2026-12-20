@@ -8,6 +8,8 @@ public class PlayerConsumables : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private ItemData potion;
 
+    public ItemData Potion => potion;
+
     private Inventory inventory;
     private InputAction useItem;
 

@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Neon.uss" />
+    <ui:VisualElement name="cards-root" class="screen pause-screen hidden">
+        <ui:Label text="CHOOSE AN UPGRADE" class="cards-heading" />
+        <ui:VisualElement class="cards-row">
+            <ui:Button name="card-0" class="upgrade-card">
+                <ui:VisualElement name="icon" class="card-icon" />
+                <ui:Label name="title" class="card-title" />
+                <ui:Label name="rarity" class="card-rarity" />
+                <ui:Label name="description" class="card-description" />
+            </ui:Button>
+            <ui:Button name="card-1" class="upgrade-card">
+                <ui:VisualElement name="icon" class="card-icon" />
+                <ui:Label name="title" class="card-title" />
+                <ui:Label name="rarity" class="card-rarity" />
+                <ui:Label name="description" class="card-description" />
+            </ui:Button>
+            <ui:Button name="card-2" class="upgrade-card">
+                <ui:VisualElement name="icon" class="card-icon" />
+                <ui:Label name="title" class="card-title" />
+                <ui:Label name="rarity" class="card-rarity" />
+                <ui:Label name="description" class="card-description" />
+            </ui:Button>
+        </ui:VisualElement>
+        <ui:Label text="Mouse, or D-pad / stick to choose  ·  click or A to take" class="cards-hint" />
+    </ui:VisualElement>
+</ui:UXML>

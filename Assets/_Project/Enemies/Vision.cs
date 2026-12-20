@@ -7,6 +7,9 @@ public class Vision : MonoBehaviour
     [SerializeField] private float angle = 110f;
     [SerializeField] private LayerMask obstacles;
 
+    public Transform Eye => eye;
+    public LayerMask Obstacles => obstacles;
+
     public bool CanSee(Transform target)
     {
         Vector3 to = target.position + Vector3.up * 1.2f - eye.position;

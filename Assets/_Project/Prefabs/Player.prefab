@@ -719,6 +719,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 832046307000182221}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6663711071922212784}
     - targetCorrespondingSourceObject: {fileID: -2922051811116512275, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3789987380647089566}
@@ -1322,6 +1325,25 @@ MonoBehaviour:
   idleDelay: 5
   maxHeadTurn: 55
   glanceSpeed: 3
+--- !u!114 &6663711071922212784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7074724306158417000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6103a3569cc286c43be3fb16460f8c5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ruins.Gameplay::PlayerNoise
+  controller: {fileID: 7862524233224734885}
+  input: {fileID: 9100121150374818488}
+  motor: {fileID: 980240045207710169}
+  runSpeed: 3.6
+  footstepRadius: 6
+  combatRadius: 8
+  stepInterval: 0.35
 --- !u!4 &7594662067371814610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e5d72f1ad8e6746d5a9d275989c473c7, type: 3}

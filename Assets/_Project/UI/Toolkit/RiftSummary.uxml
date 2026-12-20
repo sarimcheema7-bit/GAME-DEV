@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Neon.uss" />
+    <ui:VisualElement name="summary-root" class="screen pause-screen hidden">
+        <ui:Label name="summary-title" text="VICTORY" class="summary-title" />
+        <ui:Label name="summary-stats" text="" class="summary-stats" />
+        <ui:Label name="summary-best" text="" class="summary-best" />
+        <ui:Label text="UPGRADES TAKEN" class="summary-cards-label" />
+        <ui:VisualElement name="summary-cards" class="summary-cards" />
+        <ui:VisualElement class="summary-buttons">
+            <ui:Button name="run-again" text="RUN AGAIN" class="neon-button summary-button" />
+            <ui:Button name="summary-menu" text="MAIN MENU" class="neon-button summary-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

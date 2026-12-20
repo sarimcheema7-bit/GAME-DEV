@@ -195,6 +195,34 @@ public static class SetupUtil
         finally { PrefabUtility.UnloadPrefabContents(root); }
     }
 
+    // UI Toolkit panel drawn above every uGUI canvas (pause, results, credits, Rift screens)
+    public static UnityEngine.UIElements.PanelSettings OverlayPanelSettings()
+    {
+        const string path = "Assets/_Project/UI/Toolkit/PausePanelSettings.asset";
+        var panel = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>(path);
+        if (panel == null)
+        {
+            AssetDatabase.CopyAsset("Assets/_Project/UI/Toolkit/NeonPanelSettings.asset", path);
+            panel = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>(path);
+        }
+        panel.sortingOrder = 100;
+        EditorUtility.SetDirty(panel);
+        return panel;
+    }
+
+    public static UnityEngine.UIElements.UIDocument UiDocument(Transform parent, string name, string uxml)
+    {
+        var old = parent.Find(name);
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        var doc = go.AddComponent<UnityEngine.UIElements.UIDocument>();
+        doc.panelSettings = OverlayPanelSettings();
+        doc.visualTreeAsset = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.VisualTreeAsset>(
+            $"Assets/_Project/UI/Toolkit/{uxml}.uxml");
+        return doc;
+    }
+
     public static GameObject SceneObject(string path)
     {
         var go = GameObject.Find(path);

@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Neon.uss" />
+    <ui:VisualElement name="results-root" class="screen pause-screen hidden">
+        <ui:VisualElement class="panel results-panel">
+            <ui:Label name="results-title" text="CHAPTER COMPLETE" class="panel-title" />
+            <ui:Label name="results-subtitle" text="" class="pause-subtitle" />
+            <ui:VisualElement class="results-body">
+                <ui:Label name="results-stats" text="" class="results-stats" />
+                <ui:VisualElement class="results-rank-box">
+                    <ui:Label text="RANK" class="results-rank-label" />
+                    <ui:Label name="results-rank" text="S" class="results-rank" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="results-score" text="" class="results-score" />
+            <ui:Label name="results-total" text="" class="results-total" />
+            <ui:Button name="results-continue" text="CONTINUE" class="neon-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Elemental statuses on an enemy: burn (damage over time, orange flicker),
 // ice slow, and freeze (holds the pose with an ice tint).
-public class StatusEffects : MonoBehaviour
+public class StatusEffects : MonoBehaviour, IPoolable
 {
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     private static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
@@ -93,6 +93,8 @@ public class StatusEffects : MonoBehaviour
             r.SetPropertyBlock(block);
         }
     }
+
+    public void OnSpawn() => DiedBurning = false;
 
     private void OnDied()
     {

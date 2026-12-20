@@ -23,8 +23,6 @@ public static class RiftSetup
     private const int PortalCount = 6;
     private const float PortalRadius = 14.5f;
 
-    private static TMP_FontAsset font;
-
     [MenuItem("ChronoBlade/Setup/Phase 4 - Chrono Rift")]
     public static void Run()
     {
@@ -35,7 +33,6 @@ public static class RiftSetup
 
         // Load assets only now: opening a scene unloads unused assets, and
         // references taken before it end up serialized as missing
-        font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Project/Fonts/Inter SDF.asset");
         var waves = CreateWaves();
         var cards = CreateUpgrades();
         AssetDatabase.SaveAssets();
@@ -344,157 +341,34 @@ public static class RiftSetup
     // ================================================================ UI
     private struct Ui { public UpgradeCardsView cards; public RiftSummaryView summary; }
 
+    // Cards and run summary are UI Toolkit documents above the HUD
     private static Ui BuildUi()
     {
         var uiRoot = SceneObject("--- UI ---").transform;
-        var hud = uiRoot.Find("HUD");
-        var go = new GameObject("RiftUI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler),
-                                typeof(GraphicRaycaster));
-        go.transform.SetParent(uiRoot, false);
-        var canvas = go.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 10;
-        var hudScaler = hud.GetComponent<CanvasScaler>();
-        var scaler = go.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = hudScaler.uiScaleMode;
-        scaler.referenceResolution = hudScaler.referenceResolution;
-        scaler.matchWidthOrHeight = hudScaler.matchWidthOrHeight;
-        var root = (RectTransform)go.transform;
-        return new Ui { cards = CardsPanel(root), summary = SummaryPanel(root) };
-    }
+        var old = uiRoot.Find("RiftUI");
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        var panel = OverlayPanelSettings();
 
-    private static RectTransform Panel(RectTransform parent, string name, Color dim)
-    {
-        var rt = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(CanvasGroup)).transform as RectTransform;
-        rt.SetParent(parent, false);
-        rt.anchorMin = Vector2.zero;
-        rt.anchorMax = Vector2.one;
-        rt.offsetMin = rt.offsetMax = Vector2.zero;
-        rt.GetComponent<Image>().color = dim;
-        return rt;
-    }
-
-    private static TextMeshProUGUI Text(RectTransform parent, string name, float size, Color color,
-                                        Vector2 pos, Vector2 box, TextAlignmentOptions align = TextAlignmentOptions.Center)
-    {
-        var t = NeonSetup.Label(parent, name, font, size, color, pos);
-        t.rectTransform.sizeDelta = box;
-        t.alignment = align;
-        t.textWrappingMode = TextWrappingModes.Normal;
-        return t;
-    }
-
-    private static Image Box(RectTransform parent, string name, Vector2 pos, Vector2 size, Color color)
-    {
-        var rt = new GameObject(name, typeof(RectTransform), typeof(Image)).transform as RectTransform;
-        rt.SetParent(parent, false);
-        rt.sizeDelta = size;
-        rt.anchoredPosition = pos;
-        var img = rt.GetComponent<Image>();
-        img.color = color;
-        return img;
-    }
-
-    private static UpgradeCardsView CardsPanel(RectTransform root)
-    {
-        var panel = Panel(root, "UpgradeCards", new Color(0.01f, 0f, 0.04f, 0.72f));
-        Text(panel, "Heading", 54f, Magenta, new Vector2(0f, 330f), new Vector2(1400f, 80f)).text = "CHOOSE AN UPGRADE";
-        Text(panel, "Hint", 22f, new Color(0.8f, 0.95f, 1f, 0.7f), new Vector2(0f, -330f), new Vector2(1400f, 40f))
-            .text = "Mouse or D-pad / stick to choose   ·   click or A to take";
-
-        var views = new UpgradeCardView[3];
-        for (int i = 0; i < 3; i++)
+        T Document<T>(string name, string uxml) where T : MonoBehaviour
         {
-            // root image = the glowing frame, Inner = the dark card face
-            var frame = Box(panel, $"Card{i + 1}", new Vector2((i - 1) * 430f, 0f), new Vector2(380f, 500f), Cyan);
-            var card = frame.rectTransform;
-            var inner = Box(card, "Inner", Vector2.zero, new Vector2(372f, 492f), new Color(0.03f, 0.01f, 0.09f, 0.97f));
-            inner.raycastTarget = false;
-            var icon = Box(card, "Icon", new Vector2(0f, 150f), new Vector2(84f, 84f), Color.white);
-            icon.raycastTarget = false;
-            icon.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
-            var title = Text(card, "Title", 34f, Color.white, new Vector2(0f, 40f), new Vector2(340f, 90f));
-            title.fontStyle = FontStyles.Bold;
-            var rarity = Text(card, "Rarity", 20f, Cyan, new Vector2(0f, -18f), new Vector2(340f, 30f));
-            rarity.characterSpacing = 12f;
-            var desc = Text(card, "Description", 26f, new Color(0.85f, 0.95f, 1f), new Vector2(0f, -120f), new Vector2(320f, 170f));
-
-            var button = frame.gameObject.AddComponent<Button>();
-            button.targetGraphic = frame;
-            button.transition = Selectable.Transition.None;   // UpgradeCardView animates it
-            var view = frame.gameObject.AddComponent<UpgradeCardView>();
-            Set(view, "button", button);
-            Set(view, "frame", frame);
-            Set(view, "icon", icon);
-            Set(view, "title", title);
-            Set(view, "description", desc);
-            Set(view, "rarity", rarity);
-            views[i] = view;
+            var go = new GameObject(name);
+            go.transform.SetParent(uiRoot, false);
+            var doc = go.AddComponent<UnityEngine.UIElements.UIDocument>();
+            doc.panelSettings = panel;
+            doc.visualTreeAsset = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.VisualTreeAsset>(
+                $"Assets/_Project/UI/Toolkit/{uxml}.uxml");
+            var view = go.AddComponent<T>();
+            Set(view, "document", doc);
+            return view;
         }
 
-        var cards = panel.gameObject.AddComponent<UpgradeCardsView>();
-        Set(cards, "group", panel.GetComponent<CanvasGroup>());
-        SetArray(cards, "cards", views);
-        return cards;
-    }
-
-    private static RiftSummaryView SummaryPanel(RectTransform root)
-    {
-        var panel = Panel(root, "RunSummary", new Color(0.01f, 0f, 0.04f, 0.9f));
-        var title = Text(panel, "Title", 110f, Cyan, new Vector2(0f, 330f), new Vector2(1400f, 150f));
-        title.fontStyle = FontStyles.Bold;
-        title.characterSpacing = 18f;
-        var stats = Text(panel, "Stats", 32f, new Color(0.7f, 0.9f, 1f), new Vector2(0f, 90f), new Vector2(900f, 280f));
-        stats.lineSpacing = 18f;
-        var best = Text(panel, "Best", 28f, Magenta, new Vector2(0f, -105f), new Vector2(1200f, 44f));
-        Text(panel, "CardsLabel", 22f, new Color(0.8f, 0.95f, 1f, 0.7f), new Vector2(0f, -160f), new Vector2(600f, 30f))
-            .text = "UPGRADES TAKEN";
-
-        var row = new GameObject("CardRow", typeof(RectTransform), typeof(HorizontalLayoutGroup)).transform as RectTransform;
-        row.SetParent(panel, false);
-        row.sizeDelta = new Vector2(1400f, 70f);
-        row.anchoredPosition = new Vector2(0f, -220f);
-        var layout = row.GetComponent<HorizontalLayoutGroup>();
-        layout.childAlignment = TextAnchor.MiddleCenter;
-        layout.spacing = 26f;
-        layout.childControlWidth = layout.childControlHeight = false;
-        layout.childForceExpandWidth = layout.childForceExpandHeight = false;
-        var template = Box(row, "CardIcon", Vector2.zero, new Vector2(54f, 54f), Color.white);
-        template.raycastTarget = false;
-        var initials = Text(template.rectTransform, "Initials", 20f, new Color(0.02f, 0f, 0.06f), Vector2.zero, new Vector2(54f, 54f));
-        initials.fontStyle = FontStyles.Bold;
-
-        var again = MenuButton(panel, "RunAgain", "RUN AGAIN", new Vector2(-210f, -350f));
-        var menu = MenuButton(panel, "MainMenu", "MAIN MENU", new Vector2(210f, -350f));
-
-        var view = panel.gameObject.AddComponent<RiftSummaryView>();
-        Set(view, "group", panel.GetComponent<CanvasGroup>());
-        Set(view, "title", title);
-        Set(view, "statsLabel", stats);
-        Set(view, "bestLabel", best);
-        Set(view, "cardRow", row);
-        Set(view, "cardIconTemplate", template);
-        Set(view, "runAgain", again);
-        Set(view, "mainMenu", menu);
-        return view;
-    }
-
-    private static Button MenuButton(RectTransform parent, string name, string label, Vector2 pos)
-    {
-        var img = Box(parent, name, pos, new Vector2(360f, 76f), new Color(0.04f, 0.02f, 0.12f, 0.95f));
-        NeonSetup.Frame(img, Cyan, 2f);
-        var text = Text(img.rectTransform, "Text", 30f, Cyan, Vector2.zero, new Vector2(360f, 76f));
-        text.text = label;
-        text.characterSpacing = 8f;
-        var b = img.gameObject.AddComponent<Button>();
-        b.targetGraphic = img;
-        var colors = b.colors;
-        colors.normalColor = Color.white;
-        colors.highlightedColor = colors.selectedColor = new Color(1f, 0.4f, 0.9f);
-        colors.pressedColor = new Color(0.8f, 0.2f, 0.7f);
-        colors.fadeDuration = 0.08f;
-        b.colors = colors;
-        return b;
+        var rift = new GameObject("RiftUI").transform;
+        rift.SetParent(uiRoot, false);
+        var cards = Document<UpgradeCardsView>("UpgradeCards", "RiftCards");
+        var summary = Document<RiftSummaryView>("RunSummary", "RiftSummary");
+        cards.transform.SetParent(rift, false);
+        summary.transform.SetParent(rift, false);
+        return new Ui { cards = cards, summary = summary };
     }
 
     // Objective panel shows the wave counter; the pause menu's "New Game" restarts the run
@@ -553,6 +427,7 @@ public static class RiftSetup
         Set(director, "bossBar", bossBar);
         Set(director, "cards", ui.cards);
         Set(director, "summary", ui.summary);
+        Set(director, "waveCleared", AssetDatabase.LoadAssetAtPath<GameEvent>(CoverageSetup.EventsDir + "/EVT_WaveCleared.asset"));
     }
 
     // ================================================================ main menu

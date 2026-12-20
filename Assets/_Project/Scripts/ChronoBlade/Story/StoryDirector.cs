@@ -57,6 +57,12 @@ public class StoryDirector : MonoBehaviour, ISaveable
     [Tooltip("Wait after the final blow before the ending, s (slow-mo finisher)")]
     [SerializeField] private float endingDelay = 1.8f;
 
+    [Header("Event channels")]
+    [SerializeField] private GameEvent shardCollected;
+    [SerializeField] private GameEvent logCollected;
+    [Tooltip("Payload: the ChapterDefinition (score keeper shows the chapter results)")]
+    [SerializeField] private GameEvent chapterCompleted;
+
     [Header("Lines")]
     [SerializeField] private DialogueSequence prologueTutorial;
     [SerializeField] private DialogueSequence bossPhase2;
@@ -127,6 +133,10 @@ public class StoryDirector : MonoBehaviour, ISaveable
     {
         state = new State();
         TutorialTip.ResetAll();
+        var consumables = playerHealth.GetComponent<PlayerConsumables>();
+        int potions = Difficulty.Current.startPotions;
+        if (consumables != null && consumables.Potion != null && potions > 0)
+            playerHealth.GetComponent<PlayerInventory>().Inventory.TryAdd(consumables.Potion, potions);
         ApplyUnlocks();
         echo.SetHidden(true);
         introCutscene.Play(() =>
@@ -208,6 +218,8 @@ public class StoryDirector : MonoBehaviour, ISaveable
             DialogueRunner.Instance.Play(def.shardLines, () =>
             {
                 SetObjective(def.objectiveAfterShard, Target(afterShardTargets, state.chapter));
+                if (shardCollected != null) shardCollected.Raise(e);
+                if (chapterCompleted != null) chapterCompleted.Raise(def);   // results, before the save
                 saveSystem.Save(saveSlot);
                 Toast.Show("Progress saved");
                 ShowShardTip(e.element);
@@ -230,6 +242,7 @@ public class StoryDirector : MonoBehaviour, ISaveable
         if (state.logs.Contains(id)) return;
         state.logs.Add(id);
         LogsChanged?.Invoke();
+        if (logCollected != null) logCollected.Raise(this);
         Toast.Show($"Data-log {state.logs.Count} / {totalLogs}");
         if (MarkHint("log")) DialogueRunner.Instance.Play(hintFirstLog);
         saveSystem.Save(saveSlot);
@@ -260,6 +273,9 @@ public class StoryDirector : MonoBehaviour, ISaveable
     private IEnumerator Ending()
     {
         yield return new WaitForSecondsRealtime(endingDelay);
+        if (chapterCompleted != null) chapterCompleted.Raise(Def(StoryChapter.Finale));
+        yield return null;
+        while (ChapterResultsView.IsOpen) yield return null;
         state.chapter = (int)StoryChapter.Epilogue;
         state.complete = true;
         PlayerPrefs.SetInt(GameLaunch.RiftUnlockedKey, 1);

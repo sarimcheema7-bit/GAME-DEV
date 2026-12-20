@@ -20,7 +20,6 @@ public static class PolishSetup
 {
     public const string MixerPath = "Assets/_Project/Resources/ChronoMixer.mixer";
     private const string HeartbeatClipPath = "Assets/_Project/Audio/Clips/sfx_heartbeat.wav";
-    private const string PausePanelSettingsPath = "Assets/_Project/UI/Toolkit/PausePanelSettings.asset";
 
     [MenuItem("ChronoBlade/Setup/Phase 5 - Polish")]
     public static void Run()
@@ -330,14 +329,7 @@ public static class PolishSetup
         var oldPanel = uiRoot.Find("HUD/PausePanel");
         if (oldPanel != null) oldPanel.gameObject.SetActive(false);
 
-        var panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(PausePanelSettingsPath);
-        if (panel == null)
-        {
-            AssetDatabase.CopyAsset("Assets/_Project/UI/Toolkit/NeonPanelSettings.asset", PausePanelSettingsPath);
-            panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(PausePanelSettingsPath);
-        }
-        panel.sortingOrder = 100;   // above every uGUI canvas
-        EditorUtility.SetDirty(panel);
+        var panel = OverlayPanelSettings();   // above every uGUI canvas
 
         var go = Child(uiRoot, "PauseUI").gameObject;
         var doc = GetOrAdd<UIDocument>(go);

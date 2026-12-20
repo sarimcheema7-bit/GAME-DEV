@@ -107,6 +107,28 @@ public static class ProBuilderShapes
               seat + new Vector3(0f, 0.55f, 0.38f), 0f, neon, collider: false);
     }
 
+    // ---------------------------------------------------------------- Prologue
+    // Arch over the start room's south doorway (8 m opening), with a neon inner edge
+    public static void GateArch(Transform parent, Vector3 at, Material neon)
+    {
+        var g = Group(parent, "GateArch");
+        Place(ShapeGenerator.GenerateArch(PivotLocation.Center, 180f, 4.4f, 0.6f, 0.8f, 16,
+                                          true, true, true, true, true), "Arch", g, at, 0f, Stone);
+        Place(ShapeGenerator.GenerateArch(PivotLocation.Center, 180f, 3.82f, 0.05f, 0.82f, 16,
+                                          true, false, false, false, false), "Neon", g, at, 0f, neon, collider: false);
+    }
+
+    // Hexagonal lamp post with a glowing tip, lighting the valley path
+    public static void Lamp(Transform parent, Vector3 at, Material neon)
+    {
+        var g = new GameObject("Lamp").transform;
+        g.SetParent(parent, false);
+        g.position = at;
+        Place(ShapeGenerator.GenerateCylinder(PivotLocation.Center, 6, 0.18f, 1.8f, 0, -1), "Post", g, at, 0f, Stone);
+        Place(ShapeGenerator.GenerateCone(PivotLocation.Center, 0.22f, 0.5f, 6), "Tip", g,
+              at + Vector3.up * 1.8f, 0f, neon, collider: false);
+    }
+
     // ---------------------------------------------------------------- Rift
     // Octagonal cover pillar with a neon band and a flared cap
     public static void RiftPillar(Transform parent, Vector3 at, Material neon)

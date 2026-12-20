@@ -158,7 +158,9 @@ public static class RiftSetup
         foreach (var n in new[] { "Floors", "Walls", "Decor", "Nature", "Gates", "NeonAccents", ProBuilderShapes.Root })
             DestroyChild(level, n);
         DestroyChild(SceneObject("--- Systems ---").transform, "GameStart");
-        foreach (var root in new[] { "--- Story ---", "--- Cinematics ---" })
+        // the Ruins draw their ground with the prologue terrain; the arena uses the plane
+        SceneObject("Level/Ground").GetComponent<MeshRenderer>().enabled = true;
+        foreach (var root in new[] { "--- Story ---", "--- Cinematics ---", TerrainPrologue.Root })
         {
             var go = GameObject.Find(root);
             if (go != null) Object.DestroyImmediate(go);

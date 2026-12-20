@@ -39,6 +39,7 @@ public static class CoverageSetup
         BuildScore(ev);
         var crateMat = EmissiveLit("Neon_Crate", Magenta, 2.5f, 0.35f);
         PlaceProps(crateMat);
+        TerrainPrologue.Build();
         BuildProBuilderPieces();
 
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());

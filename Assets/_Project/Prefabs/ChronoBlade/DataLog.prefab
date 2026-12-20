@@ -302,7 +302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 745c162509779470cac65f83e2164217, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Ruins.Core::SaveableId
-  id: a4593c10b74247b489c21a8770b3c6c0
+  id: 043d9d55082a41aab91f10364b2ff48f
 --- !u!114 &2888386152547432945
 MonoBehaviour:
   m_ObjectHideFlags: 0

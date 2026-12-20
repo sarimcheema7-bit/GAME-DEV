@@ -78,6 +78,8 @@ public static class NeonSetup
             "Assets/_Project/Data/M_AltarCrystal.mat");
         crystal.SetColor("_EmissionColor", Cyan * 3f);
         crystal.EnableKeyword("_EMISSION");
+        // URP drops _EMISSION on re-validation while the GI flag says "emissive is black"
+        crystal.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
         EditorUtility.SetDirty(crystal);
     }
 

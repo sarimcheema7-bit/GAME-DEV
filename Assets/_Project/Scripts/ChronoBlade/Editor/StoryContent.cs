@@ -140,7 +140,8 @@ public static class StoryContent
             "Enter the Sanctum (north)", "DLG_Ch3_Intro", "DLG_Ch3_Shard", Element.Lightning),
         (StoryChapter.Finale, "FINALE", "THE HOLLOW THRONE", "Defeat the Hollow King", "",
             null, null, Element.None),
-        (StoryChapter.Epilogue, "EPILOGUE", "A NEW DAWN", "", "", null, null, Element.None),
+        (StoryChapter.Epilogue, "EPILOGUE", "A NEW DAWN",
+            "Explore Aetheria. The Chrono Rift waits in the main menu", "", null, null, Element.None),
     };
 
     // (id, title, text, position)

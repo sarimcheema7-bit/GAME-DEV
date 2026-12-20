@@ -11,9 +11,13 @@ public class CutscenePlayer : MonoBehaviour
 {
     public static CutscenePlayer Current { get; private set; }
     private static int skipFrame = -1;
+    private static CutscenePlayer held;
 
     // The pause menu ignores Esc while a cutscene runs (and on the frame it was skipped)
-    public static bool BlocksPause => Current != null || Time.frameCount == skipFrame;
+    public static bool BlocksPause => Current != null || held != null || Time.frameCount == skipFrame;
+
+    // Cutscene dialogue only plays while a cutscene runs normally (not skipped)
+    public static bool SpeaksNow => Current != null && !Current.skipping;
 
     [SerializeField] private PlayableDirector director;
     [SerializeField] private bool skippable = true;
@@ -33,7 +37,7 @@ public class CutscenePlayer : MonoBehaviour
 
     private InputAction skip;
     private Action onDone;
-    private bool finishing;
+    private bool finishing, holdAfter, skipping, stopPending;
 
     public PlayableDirector Director => director;
     public bool IsPlaying => Current == this;
@@ -49,14 +53,20 @@ public class CutscenePlayer : MonoBehaviour
     {
         if (director != null) director.stopped -= OnStopped;
         if (Current == this) Current = null;
+        if (held == this) held = null;
     }
 
-    public void Play(Action done = null)
+    // hold: stay cinematic after the end (no HUD, no control) until the scene
+    // changes, for the epilogue and credits
+    public void Play(Action done = null, bool hold = false)
     {
         if (Current != null) Current.Finish();
         Current = this;
         onDone = done;
         finishing = false;
+        skipping = false;
+        stopPending = false;
+        holdAfter = hold;
         SetGameplay(false);
         director.time = 0;
         director.Play();
@@ -65,19 +75,38 @@ public class CutscenePlayer : MonoBehaviour
     void Update()
     {
         if (!IsPlaying) return;
-        if (skippable && skip.WasPressedThisFrame())
-        {
-            skipFrame = Time.frameCount;
-            if (DialogueRunner.Instance != null) DialogueRunner.Instance.StopAll();
-            director.time = director.duration;   // jump to the end: final camera, end state
-            director.Evaluate();
-            director.Stop();
-        }
+        if (stopPending) Finish();
+        else if (skippable && skip.WasPressedThisFrame()) Skip();
     }
 
+    public void Skip()
+    {
+        if (!IsPlaying) return;
+        skipFrame = Time.frameCount;
+        skipping = true;
+        if (DialogueRunner.Instance != null) DialogueRunner.Instance.StopAll();
+        director.time = director.duration;   // jump to the end: final camera, end state
+        director.Evaluate();
+        director.Stop();
+    }
+
+    // Finished on the next Update, not here: a scene unload also stops the
+    // director, and then no Update follows to run callbacks on a dying world
     private void OnStopped(PlayableDirector _)
     {
-        if (IsPlaying) Finish();
+        if (IsPlaying) stopPending = true;
+    }
+
+    // Scene unloading mid-cutscene: forget it without running its callback,
+    // so the next scene's cutscene doesn't finish this one
+    void OnDisable()
+    {
+        if (Current == this)
+        {
+            Current = null;
+            onDone = null;
+        }
+        if (held == this) held = null;
     }
 
     private void Finish()
@@ -85,8 +114,16 @@ public class CutscenePlayer : MonoBehaviour
         if (finishing) return;
         finishing = true;
         Current = null;
-        RecentreCamera();
-        SetGameplay(true);
+        if (holdAfter)
+        {
+            held = this;
+            if (skipHint != null) skipHint.alpha = 0f;
+        }
+        else
+        {
+            RecentreCamera();
+            SetGameplay(true);
+        }
         var done = onDone;
         onDone = null;
         done?.Invoke();

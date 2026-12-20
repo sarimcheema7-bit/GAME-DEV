@@ -38,6 +38,13 @@ public class DawnTransition : MonoBehaviour
         night = RenderSettings.skybox;
     }
 
+    // Straight to the dawn (continuing a finished story)
+    public void Complete()
+    {
+        Begin();
+        t = 1f;
+    }
+
     void Update()
     {
         if (t < 0f || t > 1f) return;

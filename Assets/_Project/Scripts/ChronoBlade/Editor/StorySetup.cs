@@ -532,12 +532,27 @@ public static class StorySetup
             title.SetParent(cinematicUI, false);
             var show = title.GetComponent<ShowTitleOnStart>();
             if (show != null) Object.DestroyImmediate(show);   // the story shows titles now
+            // sit above the dialogue box, which opens with most chapter titles
+            ((RectTransform)title.Find("Title")).anchoredPosition = new Vector2(0f, 170f);
+            ((RectTransform)title.Find("Subtitle")).anchoredPosition = new Vector2(0f, 60f);
         }
+        BossBarAtTop(hud);
 
         var ui = new Ui { dialogueView = DialogueBox(), credits = Credits() };
         ObjectivePanel(hud);
         PauseAdditions(hud);
         return ui;
+    }
+
+    // Top centre, between Kael's health and the objective: at the bottom its
+    // name and weakness labels ran into the stance name
+    private static void BossBarAtTop(Transform hud)
+    {
+        var bar = (RectTransform)hud.Find("BossBar");
+        bar.anchorMin = bar.anchorMax = new Vector2(0.5f, 1f);
+        bar.pivot = new Vector2(0.5f, 1f);
+        bar.sizeDelta = new Vector2(760f, 30f);
+        bar.anchoredPosition = new Vector2(0f, -84f);
     }
 
     private static RectTransform Bar(string name, Vector2 anchorY)

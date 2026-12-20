@@ -15,7 +15,7 @@ MonoBehaviour:
   chapter: 5
   title: EPILOGUE
   subtitle: A NEW DAWN
-  objective: 
+  objective: Explore Aetheria. The Chrono Rift waits in the main menu
   objectiveAfterShard: 
   intro: {fileID: 0}
   shardLines: {fileID: 0}

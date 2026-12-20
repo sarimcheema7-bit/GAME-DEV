@@ -30,6 +30,8 @@ public class CutsceneActions : MonoBehaviour
 
     public void PlayDialogue(DialogueSequence seq)
     {
+        // a skip jumps over the signals and fires them late: drop their lines
+        if (!CutscenePlayer.SpeaksNow) return;
         if (DialogueRunner.Instance != null) DialogueRunner.Instance.Play(seq);
     }
 
@@ -57,6 +59,11 @@ public class CutsceneActions : MonoBehaviour
     public void BeginDawn()
     {
         if (dawn != null) dawn.Begin();
+    }
+
+    public void CompleteDawn()
+    {
+        if (dawn != null) dawn.Complete();
     }
 
     public void EchoFarewell()

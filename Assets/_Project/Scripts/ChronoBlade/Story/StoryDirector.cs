@@ -48,6 +48,8 @@ public class StoryDirector : MonoBehaviour, ISaveable
     [SerializeField] private CutscenePlayer shardCutscene;
     [SerializeField] private Transform shardRig;
     [SerializeField] private CutsceneActions shardActions;
+    [Tooltip("Shard cutscene rig yaw away from Kael, deg")]
+    [SerializeField] private float shardCameraSwing = -50f;
     [SerializeField] private CutscenePlayer bossCutscene;
     [SerializeField] private CutscenePlayer endingCutscene;
     [SerializeField] private CutsceneActions endingActions;
@@ -146,7 +148,8 @@ public class StoryDirector : MonoBehaviour, ISaveable
             if (!s.Taken && AltarAwake(s)) { SetShard(s.Element.element, true); s.Hide(); }
         }
         ApplyUnlocks();
-        echo.SetHidden(false);
+        echo.SetHidden(state.complete);   // ECHO went back into the Core
+        if (state.complete) AfterTheStory();
         var def = Def(Chapter);
         TitleCard.Show(def.title, def.subtitle);
         bool shardDone = def.shard != Element.None && HasShard(def.shard);
@@ -155,6 +158,15 @@ public class StoryDirector : MonoBehaviour, ISaveable
     }
 
     private static bool AltarAwake(ShardPickup s) => s.Altar != null && s.Altar.IsAwakened;
+
+    // Continue after the ending: free roam at dawn, no Hollow King to refight
+    private void AfterTheStory()
+    {
+        ending = true;
+        arena.gameObject.SetActive(false);
+        boss.gameObject.SetActive(false);
+        endingActions.CompleteDawn();
+    }
 
     // Story order only: each chapter needs the previous chapter's Shard
     public void TryEnterChapter(StoryChapter c)
@@ -183,7 +195,9 @@ public class StoryDirector : MonoBehaviour, ISaveable
         shardRig.position = shard.Crystal.position;
         Vector3 toPlayer = playerHealth.transform.position - shard.Crystal.position;
         toPlayer.y = 0f;
-        if (toPlayer.sqrMagnitude > 0.01f) shardRig.rotation = Quaternion.LookRotation(toPlayer);
+        // Swing the rig off the crystal-to-Kael line, or the close camera sits on his head
+        if (toPlayer.sqrMagnitude > 0.01f)
+            shardRig.rotation = Quaternion.LookRotation(toPlayer) * Quaternion.Euler(0f, shardCameraSwing, 0f);
         shardActions.SetShard(e);
 
         shardCutscene.Play(() =>
@@ -243,7 +257,7 @@ public class StoryDirector : MonoBehaviour, ISaveable
         SetObjective("", null);
 
         bool done = false;
-        endingCutscene.Play(() => done = true);
+        endingCutscene.Play(() => done = true, hold: true);
         while (!done) yield return null;
         endingActions.BeginDawn();      // in case the cutscene was skipped
         endingActions.EchoFarewell();

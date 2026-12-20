@@ -28,6 +28,8 @@ public class BossArena : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if (started || !other.CompareTag("Player")) return;
+        // the save is restored before physics runs: no refight after the ending
+        if (StoryDirector.Instance != null && StoryDirector.Instance.Complete) return;
         started = true;
         boss.enabled = true;
         bossBar.alpha = 1f;

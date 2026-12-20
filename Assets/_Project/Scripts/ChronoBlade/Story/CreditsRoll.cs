@@ -27,9 +27,11 @@ public class CreditsRoll : MonoBehaviour
 
     private IEnumerator Run(Action done)
     {
+        // Content hangs from its top edge on the bottom of the screen: start just
+        // out of sight, stop with the last line at mid-screen
         float height = ((RectTransform)content.parent).rect.height;
-        content.anchoredPosition = new Vector2(0f, -height);
-        float end = content.rect.height + 40f;
+        content.anchoredPosition = Vector2.zero;
+        float end = content.rect.height + height * 0.5f;
 
         for (float t = 0f; t < fade; t += Time.unscaledDeltaTime)
         {

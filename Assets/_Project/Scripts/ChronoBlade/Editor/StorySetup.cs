@@ -671,6 +671,10 @@ public static class StorySetup
     private static void ObjectivePanel(Transform hud)
     {
         var panel = hud.Find("Objective");
+        // top-left, under health / dash charges / Chrono Meter
+        var rt = (RectTransform)panel;
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
+        rt.anchoredPosition = new Vector2(40f, -196f);
         var oldView = panel.GetComponent<ObjectiveView>();
         if (oldView != null) oldView.enabled = false;   // the story drives the objective now
         var text = panel.Find("Text").GetComponent<TMP_Text>();

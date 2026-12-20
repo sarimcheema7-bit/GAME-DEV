@@ -672,7 +672,7 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
---- !u!1001 &3404081232935076729
+--- !u!1001 &2180518985895368472
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -729,15 +729,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7cad78879b1275a409598e7fc9efb23f, type: 3}
---- !u!198 &5497304582923648823 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 7167444433881873486, guid: 7cad78879b1275a409598e7fc9efb23f, type: 3}
-  m_PrefabInstance: {fileID: 3404081232935076729}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &8659748157738151627 stripped
+--- !u!4 &5283532424032156330 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6273552531670445490, guid: 7cad78879b1275a409598e7fc9efb23f, type: 3}
-  m_PrefabInstance: {fileID: 3404081232935076729}
+  m_PrefabInstance: {fileID: 2180518985895368472}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &9022155679899118422 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7167444433881873486, guid: 7cad78879b1275a409598e7fc9efb23f, type: 3}
+  m_PrefabInstance: {fileID: 2180518985895368472}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3932554789387779597
 PrefabInstance:
@@ -1166,7 +1166,7 @@ PrefabInstance:
       addedObject: {fileID: 2738874252517803458}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6349ea302288544d28f26574804d80f9, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8659748157738151627}
+      addedObject: {fileID: 5283532424032156330}
     - targetCorrespondingSourceObject: {fileID: -1388206636590870031, guid: 6349ea302288544d28f26574804d80f9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1839966310214853144}
@@ -1547,7 +1547,7 @@ MonoBehaviour:
   frozenTint: {r: 0.55, g: 0.85, b: 1.3, a: 1}
   burnGlow: {r: 1, g: 0.35, b: 0, a: 1}
   burnIntensity: 1.6
-  burnFx: {fileID: 5497304582923648823}
+  burnFx: {fileID: 9022155679899118422}
   freezeVfx: {fileID: 6789757900393038867, guid: 1b05ac0fbb33ee94c8ff1823d7a4bc4f, type: 3}
 --- !u!114 &2668352956018991751
 MonoBehaviour:

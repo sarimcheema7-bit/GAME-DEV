@@ -246,6 +246,8 @@ GameObject:
   - component: {fileID: 6234756029252340021}
   - component: {fileID: 8959449233402608930}
   - component: {fileID: 2888386152547432945}
+  - component: {fileID: 8342814906879367059}
+  - component: {fileID: 2060425970127127864}
   m_Layer: 9
   m_Name: DataLog
   m_TagString: Untagged
@@ -321,3 +323,34 @@ MonoBehaviour:
   readSound: {fileID: 11400000, guid: fe46ff559d5d9478698ab313c4899e8b, type: 2}
   tablet: {fileID: 6905712065652710963}
   bob: 0.1
+--- !u!114 &8342814906879367059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9064442311089596775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.VisualScripting.Core::Unity.VisualScripting.Variables
+  _data:
+    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[],"$version":"A"},"$version":"A"}}'
+    _objectReferences: []
+--- !u!114 &2060425970127127864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9064442311089596775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.VisualScripting.Flow::Unity.VisualScripting.ScriptMachine
+  _data:
+    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
+    _objectReferences:
+    - {fileID: 11400000, guid: 1504f623bd6239d45b1d0a2537dc44b6, type: 2}

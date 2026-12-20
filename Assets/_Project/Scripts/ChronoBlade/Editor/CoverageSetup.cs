@@ -38,6 +38,7 @@ public static class CoverageSetup
         WireStory(ev);
         BuildScore(ev);
         var crateMat = EmissiveLit("Neon_Crate", Magenta, 2.5f, 0.35f);
+        VisualScriptingGraphs.BuildAssets();
         PlaceProps(crateMat);
         TerrainPrologue.Build();
         BuildProBuilderPieces();
@@ -160,11 +161,12 @@ public static class CoverageSetup
         int debris = 11, trigger = 12;
         for (int i = 0; i < 32; i++)
         {
-            // Debris (breakable chunks, bone pieces): the world and itself only
-            bool debrisHits = i == 0 || i == 10 || i == 11;
+            // Debris (breakable chunks, bone pieces): the world, itself and
+            // trigger volumes (the jump pads toss it)
+            bool debrisHits = i == 0 || i == 10 || i == 11 || i == 12;
             Physics.IgnoreLayerCollision(debris, i, !debrisHits);
-            // Trigger volumes: only bodies that walk into them
-            bool triggerHits = i == 6 || i == 7;
+            // Trigger volumes: bodies that walk into them, and debris
+            bool triggerHits = i == 6 || i == 7 || i == 11;
             Physics.IgnoreLayerCollision(trigger, i, !triggerHits);
         }
         // weapons sweep with overlap queries; their colliders never push anything
@@ -491,6 +493,7 @@ public static class CoverageSetup
         var pad = root.AddComponent<JumpPad>();
         Set(pad, "glow", plate.GetComponent<Renderer>());
         Set(pad, "launchSound", AssetDatabase.LoadAssetAtPath<SoundData>(DataDir + "/SFX_Dash.asset"));
+        VisualScriptingGraphs.AttachJumpPad(root);
         var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
         Object.DestroyImmediate(root);
         return prefab;

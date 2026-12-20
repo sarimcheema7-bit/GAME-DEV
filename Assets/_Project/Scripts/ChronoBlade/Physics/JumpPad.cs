@@ -1,16 +1,12 @@
 using UnityEngine;
 
-// Frost Vault jump pad: launches Kael (CharacterController) and pushes any
-// rigidbody on it with AddForce. The pad glows brighter for a moment.
+// Frost Vault jump pad. The launch itself is the prefab's Script Graph
+// (VS_JumpPad): On Trigger Enter -> Kael? PlayerMotor.Launch : rigidbody?
+// AddForce, with the speeds as Object variables. This component is only the
+// feedback: a sound and a brief brighter glow.
 [RequireComponent(typeof(Collider))]
 public class JumpPad : MonoBehaviour
 {
-    [Tooltip("Kael's launch speed, m/s")]
-    [SerializeField] private float launchSpeed = 13f;
-    [Tooltip("Forward push while airborne, m/s")]
-    [SerializeField] private float forwardSpeed = 4f;
-    [Tooltip("Impulse for rigidbodies (debris, bones)")]
-    [SerializeField] private float rigidbodyForce = 9f;
     [SerializeField] private Renderer glow;
     [SerializeField] private SoundData launchSound;
 
@@ -25,22 +21,13 @@ public class JumpPad : MonoBehaviour
         if (glow != null) baseEmission = glow.sharedMaterial.GetColor(EmissionId);
     }
 
-    void OnTriggerEnter(Collider other)
+    public void LaunchFeedback()
     {
-        if (other.attachedRigidbody != null && !other.attachedRigidbody.isKinematic)
-        {
-            other.attachedRigidbody.AddForce(Vector3.up * rigidbodyForce, ForceMode.VelocityChange);
-            Pulse();
-        }
-        else if (other.CompareTag("Player") && other.TryGetComponent(out PlayerMotor motor))
-        {
-            motor.Launch(launchSpeed, transform.forward * forwardSpeed);
-            SoundPlayer.Instance.Play(launchSound, transform.position);
-            Pulse();
-        }
+        SoundPlayer.Instance.Play(launchSound, transform.position);
+        Pulse();
     }
 
-    private void Pulse() => flash = 1f;
+    public void Pulse() => flash = 1f;
 
     void Update()
     {

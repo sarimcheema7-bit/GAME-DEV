@@ -1,7 +1,9 @@
 using UnityEngine;
 
-// A glowing data-log tablet with a short lore text. Reading it pauses the
-// game and shows the text in the dialogue box; the story counts it.
+// A glowing data-log tablet with a short lore text. Interacting raises the
+// "Read" custom event; the prefab's Script Graph (VS_LoreLogRead) runs the
+// flow: show the text (pauses the game) -> the story counts it (points +
+// save) -> hide the tablet.
 public class LoreLog : MonoBehaviour, IInteractable, ISaveable
 {
     [SerializeField] private string logId = "log01";
@@ -16,6 +18,8 @@ public class LoreLog : MonoBehaviour, IInteractable, ISaveable
     private Vector3 tabletStart;
     private bool read;
 
+    public const string ReadEvent = "Read";
+
     public string Id => logId;
 
     void Awake() => tabletStart = tablet.localPosition;
@@ -26,12 +30,18 @@ public class LoreLog : MonoBehaviour, IInteractable, ISaveable
     public void Interact(GameObject actor)
     {
         if (read) return;
+        Unity.VisualScripting.CustomEvent.Trigger(gameObject, ReadEvent);
+    }
+
+    // ---- called by the Script Graph
+    public void ShowText()
+    {
         SoundPlayer.Instance.Play(readSound, transform.position);
         DialogueRunner.Instance.Play(
             DialogueSequence.Runtime(Speaker.DataLog, title, text, true));
-        SetRead(true);
-        StoryDirector.Instance.CollectLog(logId);
     }
+
+    public void MarkRead() => SetRead(true);
 
     private void SetRead(bool value)
     {

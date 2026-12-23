@@ -42,11 +42,25 @@ The draw counts were cross-checked with `UnityStats` at single frames. Main-thre
 mostly measure editor overhead, so frame rate is measured in the Windows build instead (below).
 
 ## Windows build
-Pending: the final v1.0 build did not finish on 2026-12-20 (the editor stalled with the laptop low on memory).
-After the build, measure with:
+v1.0 build (2026-12-23, 165.7 MB). Measured with:
 
 ```
 Build\Windows\ChronoBlade.exe -perflog -perfscene Ruins -perfquit 60 -logFile perf.log
 ```
 
 `PerfMonitor` writes average / worst FPS and frame time every 5 s to `perf.log`.
+1280×720 windowed, quality "PC", D3D12 on Intel Iris Xe, 60 Hz display.
+
+| 5 s window | Avg FPS | Avg frame | Worst frame |
+|---|---|---|---|
+| 0–5 s (scene load) | 0.4 | 2 812 ms | 3 919 ms |
+| 5–10 s | 58.3 | 17.2 ms | 193 ms |
+| 10–30 s | 57.6–60.4 | 16.5–17.4 ms | 21–128 ms |
+| 30–60 s | **60.0** | **16.7 ms** | 17–20 ms |
+
+After loading, the game holds **60 FPS**, with a few one-off hitches (≤ 193 ms) in the first 25 s while shaders
+and pools warm up. No script caps the frame rate and vSync is 0, so the 16.7 ms frames come from the 60 Hz display
+(windowed D3D12 presents at the refresh rate). The log has 0 errors or exceptions. Mono heap stays at 13–14 MB.
+
+Build note: the first build after adding the terrain spends ~70 min compiling the URP Terrain Lit shaders
+(2 × 1 024 variants) on this laptop. Later builds reuse the shader cache.

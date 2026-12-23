@@ -39,6 +39,28 @@ public static class BuildScript
         Build(BuildTarget.WebGL, "Build/Web");
     }
 
+    // Sideloadable APK for phones; the touch controls (Phase 6) switch on by themselves.
+    // Needs the Android Build Support module (+ SDK/NDK and OpenJDK) from Unity Hub.
+    [MenuItem("ChronoBlade/Build/Android APK")]
+    public static void BuildChronoBladeAndroid()
+    {
+        PlayerSettings.productName = "ChronoBlade";
+        PlayerSettings.bundleVersion = "1.0.0";
+        PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.saarim.chronoblade");
+        PlayerSettings.Android.bundleVersionCode = 1;
+        // Landscape only: the touch layout is built for it
+        PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+        PlayerSettings.allowedAutorotateToPortrait = false;
+        PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+        PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+        PlayerSettings.allowedAutorotateToLandscapeRight = true;
+        // Newer phones run 64-bit apps only, and ARM64 needs IL2CPP
+        PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+        EditorUserBuildSettings.buildAppBundle = false;
+        Build(BuildTarget.Android, "Build/Android/ChronoBlade.apk");
+    }
+
     private static void Build(BuildTarget target, string path)
     {
         var options = new BuildPlayerOptions

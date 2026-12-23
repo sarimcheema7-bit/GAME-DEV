@@ -122,4 +122,8 @@ testing). The joystick, buttons and look area are `OnScreenControl`s that drive 
 Player action map is unchanged; while the controls are up, the `<Touchscreen>` tap-to-attack and `<Pointer>/delta`
 look bindings are overridden off. The gameplay buttons hide during cutscenes, dialogue pauses, the pause menu and the
 credits (`PauseScreen.IsOpen`, `CreditsRoll.Rolling`); the pause button turns into SKIP during cutscenes. Tutorial tips
-name the on-screen buttons instead of keys. An Android build still needs the Android Build Support module.
+name the on-screen buttons instead of keys.
+
+Android build: **ChronoBlade/Build/Android APK** writes `Build/Android/ChronoBlade.apk` (`com.saarim.chronoblade`,
+IL2CPP ARM64, landscape only, min API 26 / target 36). On the dev laptop, the SDK, NDK r27c, CMake 3.22.1 and
+OpenJDK 17 live in `F:\AndroidTools`, set under Preferences > External Tools. The first build took 34 min (58 MB APK).

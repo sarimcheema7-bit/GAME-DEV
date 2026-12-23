@@ -37,7 +37,8 @@ Phase 5.5 changes.
 | 16 | NavMesh after the ProBuilder pieces: all 9 agents on the mesh, a path up onto the throne | 2026-12-20 |
 | 17 | 0 Console errors and warnings during the checks above | 2026-12-20 |
 | 18 | Windows build starts and plays | see `PERFORMANCE.md` (build run) |
-| 19 | Touch controls (forced on in the editor): joystick drives Move, all 7 combat buttons fire their actions, the pause button opens the menu and the overlay hides behind it, no WASD hint row | 2026-12-24 (simulated touches; no device test: Android module not installed) |
+| 18b | Android APK builds (IL2CPP ARM64) with 0 errors | 2026-12-24: Succeeded in 2016 s, 58 MB; `aapt` shows arm64-v8a, API 26-36 |
+| 19 | Touch controls (forced on in the editor): joystick drives Move, all 7 combat buttons fire their actions, the pause button opens the menu and the overlay hides behind it, no WASD hint row | 2026-12-24 (simulated touches in the editor; the APK builds, but no phone test yet) |
 
 ### Scripted story run (2026-12-23, v1.0)
 New Story → main menu in Play mode, driven through the MCP bridge. Kael is moved into each chapter trigger,

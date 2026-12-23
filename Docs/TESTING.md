@@ -20,7 +20,7 @@ Phase 5.5 changes.
 | # | Check | Verified |
 |---|---|---|
 | 1 | Main menu: New Story with a difficulty choice, Continue, Chrono Rift locked until the story is done, Settings, Quit, version shown | Phase 5.5 part 1 |
-| 2 | Full story Prologue → Epilogue: dialogue, ECHO, 4 cutscenes, title cards, objectives, stance unlocks, Continue from a save | Phase 3.5 full play-through |
+| 2 | Full story Prologue → Epilogue: dialogue, ECHO, 4 cutscenes, title cards, objectives, stance unlocks, Continue from a save | Phase 3.5 full play-through; 2026-12-23 scripted run on v1.0 (below) |
 | 3 | Prologue valley (Terrain): Kael starts outside, can't leave the valley, walks in through the gate arch | 2026-12-20 |
 | 4 | Combo, dash charges, perfect dodge → bullet-time, Chrono Meter | Phase 3 |
 | 5 | Elements: burn embers, freeze + ice-shard burst, lightning sparks, weak/resist numbers | 2026-12-20 (VFX) |
@@ -37,6 +37,16 @@ Phase 5.5 changes.
 | 16 | NavMesh after the ProBuilder pieces: all 9 agents on the mesh, a path up onto the throne | 2026-12-20 |
 | 17 | 0 Console errors and warnings during the checks above | 2026-12-20 |
 | 18 | Windows build starts and plays | see `PERFORMANCE.md` (build run) |
+
+### Scripted story run (2026-12-23, v1.0)
+New Story → main menu in Play mode, driven through the MCP bridge. Kael is moved into each chapter trigger,
+guards take real `Health` damage, and Shards, gates and the lever are used through their `Interact`.
+Cutscenes are skipped and dialogue advanced through their public APIs.
+Passed: intro in the Prologue valley; Ember Halls → old key opens the east gate; Frost Vault → Perfect Dodge
+unlocks, the thawed lever opens the north-west gate; Storm Spire → Rewind unlocks, the Sanctum opens; data-log
+counted; chapter results after every Shard; save written; Hollow King phase 2 ("Use fire!") and slow-motion final
+blow; Epilogue, Chrono Rift unlocked, credits, main menu with CHRONO RIFT enabled. **0 Console errors or warnings.**
+This run skips the real fighting and walking. Those were play-tested by hand in the earlier phases.
 
 ## Bugs found and fixed
 | Bug | Fix |

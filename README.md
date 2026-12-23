@@ -5,8 +5,22 @@ Chrono Knight, and ECHO, a holographic fragment of the shattered Chrono Core, re
 Elemental Shards and end the Hollow King. After the story, the **Chrono Rift** roguelite
 arena opens.
 
-- **Play:** `Build/Windows/ChronoBlade.exe`
-- **Open in Unity:** Unity 6.6 (6000.6.7f1). Start from `Assets/_Project/Scenes/MainMenu.unity`.
+## Download
+
+**[⬇ Download ChronoBlade v1.0.0 for Windows (62.8 MB zip)](https://github.com/sarimcheema7-bit/GAME-DEV/releases/download/v1.0.0/ChronoBlade-v1.0.0-Windows.zip)**
+· [all releases](https://github.com/sarimcheema7-bit/GAME-DEV/releases)
+
+1. Extract the whole zip (don't run the game from inside it).
+2. Run `ChronoBlade.exe`. Requires Windows 10/11, 64-bit, DirectX 11 or 12.
+3. If SmartScreen warns about an unknown app, click **More info → Run anyway**. The build isn't code-signed.
+
+Runs at 60 FPS at 1280×720 on an Intel Iris Xe laptop ([PERFORMANCE.md](Docs/PERFORMANCE.md)).
+
+## Open in Unity
+
+Unity 6.6 (6000.6.7f1). Start from `Assets/_Project/Scenes/MainMenu.unity`.
+`Build/` and `Library/` aren't in the repo. Unity rebuilds `Library/` on first open,
+and **ChronoBlade → Build → Windows** makes `Build/Windows/ChronoBlade.exe`.
 
 ## Controls
 
@@ -54,6 +68,17 @@ The same list is in the game under **How to Play**.
 | 3.5 | Story + Cinematics + Animation | `StoryDirector`, chapters, dialogue system, ECHO, 4 cutscenes, title cards, objectives, data-logs, save v4 with migration, UI Toolkit main menu, new animations (dash lean, stance flourish, rewind, freeze, boss roar) |
 | 4 | Chrono Rift | Arena scene, waves, portals, upgrade cards, run summary, best run, How to Play |
 | 5 | Polish + Build | AudioMixer (Master/Music/SFX/UI) with Normal / BulletTime / Paused snapshots; Settings (master, music, SFX, camera sensitivity, bloom, fullscreen; saved); UI Toolkit pause menu (Resume, Settings, Restart, Main Menu, Quit); tutorial tips; low-health heartbeat and vignette; perfect-dodge screen flash; boss bar phase marker; gamepad rumble; main menu camera orbiting the arena; Windows build |
+| 5.5 | CSC495 coverage | Terrain prologue valley, ProBuilder set pieces, 4 Shader Graphs + VHS full-screen pass, pooled particles, baked lighting + light probes + occlusion culling + LODs, 2 Visual Scripting graphs, difficulty profiles, score and ranks, sensor + FSM enemy AI, enemy pooling, physics props (crates, jump pads, bone collapse), UI Toolkit menus and feedback form, profiler pass, the `Docs/` folder, v1.0 release |
+
+### Documentation
+
+| Doc | Contents |
+|---|---|
+| [GDD.md](Docs/GDD.md) | Game design: story, chapters, mechanics, Chrono Rift, tools |
+| [ARCHITECTURE_NOTES.md](Docs/ARCHITECTURE_NOTES.md) | How the code and scenes are organized |
+| [BALANCE.md](Docs/BALANCE.md) | Balance questions, the chosen numbers, difficulty profiles |
+| [PERFORMANCE.md](Docs/PERFORMANCE.md) | Profiler pass before/after, build FPS |
+| [TESTING.md](Docs/TESTING.md) | Automated tests, playtest checklist, bugs fixed |
 
 ### How the project is put together
 
@@ -65,7 +90,7 @@ The same list is in the game under **How to Play**.
 - **Build:** **ChronoBlade → Build → Windows** writes `Build/Windows/ChronoBlade.exe`.
   **ChronoBlade → Build → Web** writes `Build/Web` once the Web build module is installed
   (it isn't on this machine).
-- **Tests:** EditMode and PlayMode tests in `Assets/_Project/Tests` (Window → General → Test Runner).
+- **Tests:** 26 EditMode tests and 2 PlayMode tests in `Assets/_Project/Tests` (Window → General → Test Runner).
 
 ## Credits
 

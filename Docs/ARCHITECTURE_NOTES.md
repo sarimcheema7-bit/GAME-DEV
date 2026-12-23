@@ -86,6 +86,7 @@ also references Visual Scripting Core/Flow. Editor tooling is in `Scripts/Chrono
 | `Physics` | `DestructibleProp`, `BoneCollapse`, `JumpPad`, `ShrinkAway` | Debris has its own layer; the jump pad logic is a Script Graph |
 | `Settings` | `DifficultyProfile` (SO), `GameSettings`, `SettingsPanel`, `PerfMonitor` | Easy/Normal/Hard; `-perflog` FPS logging in builds |
 | `Menu`, `UI` | `MainMenuController`, `FeedbackForm`, UI Toolkit views, `RewindOverlay` | UXML/USS neon theme; feedback saved as JSON |
+| `Touch` | `TouchControls`, `TouchJoystick`, `TouchButton`, `TouchLookArea` | On-screen controls for phones (Phase 6): a virtual gamepad, so every action reuses its gamepad binding |
 | `Juice`, `Look`, `VFX` | `JuiceHooks`, `ScreenFlash`, `Rumble`, `VfxPool`, `RewindTrailFx` | Pooled one-shot particles |
 
 The enemy AI is now explicit. `EnemySensor` (110° / 12 m vision with line of sight, plus 6 m hearing of `PlayerNoise`)
@@ -109,6 +110,16 @@ driven by the global `_VhsIntensity`). The Shader Graphs are in `Art/ChronoBlade
 
 ## Scene generation (re-runnable, in this order)
 `ChronoBlade/Setup/...`: Neon → Element → Time → Story → Polish → **Phase 5.5 - Course Coverage** (Ruins) →
+**Phase 6 - Touch Controls** (builds `Resources/TouchControls.prefab` only; no scene changes) →
 **Phase 4 - Chrono Rift** (copies Ruins to `ChronoRift.unity`, builds the arena and the menu backdrop) →
 **Phase 5.5 - Bake Lighting + Occlusion** (bakes Ruins, then the Rift). Re-run the bake after any setup re-run,
 and never hand-edit `ChronoRift.unity`.
+
+## Touch controls (Phase 6)
+`TouchControls` spawns `Resources/TouchControls` in any scene with a `PlayerInputReader` when
+`Application.isMobilePlatform` is true, or on desktop when the PlayerPrefs key `ChronoTouchControls` is 1 (editor
+testing). The joystick, buttons and look area are `OnScreenControl`s that drive a virtual gamepad and mouse, so the
+Player action map is unchanged; while the controls are up, the `<Touchscreen>` tap-to-attack and `<Pointer>/delta`
+look bindings are overridden off. The gameplay buttons hide during cutscenes, dialogue pauses, the pause menu and the
+credits (`PauseScreen.IsOpen`, `CreditsRoll.Rolling`); the pause button turns into SKIP during cutscenes. Tutorial tips
+name the on-screen buttons instead of keys. An Android build still needs the Android Build Support module.

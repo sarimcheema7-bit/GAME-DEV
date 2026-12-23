@@ -12,6 +12,7 @@ public static class RunAllSetup
         StorySetup.Run();
         PolishSetup.Run();
         CoverageSetup.Run();
+        TouchSetup.Run();
         RiftSetup.Run();   // copies Ruins, so it comes last
     }
 }

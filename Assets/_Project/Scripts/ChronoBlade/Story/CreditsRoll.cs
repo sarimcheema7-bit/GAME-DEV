@@ -31,10 +31,15 @@ public class CreditsRoll : MonoBehaviour
         root.AddToClassList("hidden");
     }
 
+    public static bool Rolling { get; private set; }   // touch controls hide during the credits
+
+    void OnDestroy() => Rolling = false;
+
     public void Play(Action done) => StartCoroutine(Run(done));
 
     private IEnumerator Run(Action done)
     {
+        Rolling = true;
         root.style.opacity = 0f;
         root.RemoveFromClassList("hidden");
         yield return null;   // one frame for layout
@@ -64,6 +69,7 @@ public class CreditsRoll : MonoBehaviour
             root.style.opacity = 1f - t / fade;
             yield return null;
         }
+        Rolling = false;
         done?.Invoke();
     }
 }

@@ -15,6 +15,8 @@ public class PauseScreen : MonoBehaviour
     private VisualElement root, main, settings;
     private bool open;
 
+    public static bool IsOpen { get; private set; }   // touch controls hide behind the menu
+
     private static bool InRift => Object.FindAnyObjectByType<RiftDirector>() != null;
 
     void Start()
@@ -50,7 +52,7 @@ public class PauseScreen : MonoBehaviour
 
     private void SetOpen(bool value)
     {
-        open = value;
+        open = IsOpen = value;
         root.EnableInClassList("hidden", !value);
         ShowSettings(false);
         GamePause.Set(this, value);
@@ -95,5 +97,9 @@ public class PauseScreen : MonoBehaviour
 #endif
     }
 
-    void OnDestroy() => GamePause.Set(this, false);
+    void OnDestroy()
+    {
+        IsOpen = false;
+        GamePause.Set(this, false);
+    }
 }

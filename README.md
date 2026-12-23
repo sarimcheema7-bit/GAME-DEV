@@ -8,6 +8,7 @@ arena opens.
 ## Download
 
 **[⬇ Download ChronoBlade v1.0.0 for Windows (62.8 MB zip)](https://github.com/sarimcheema7-bit/GAME-DEV/releases/download/v1.0.0/ChronoBlade-v1.0.0-Windows.zip)**
+**[⬇ Download ChronoBlade v1.0.0 for Android (58 MB APK)](https://github.com/sarimcheema7-bit/GAME-DEV/releases/download/v1.0.0-android/ChronoBlade-v1.0.0-Android.apk)**: Android 8.0+, 64-bit, touch controls
 · [all releases](https://github.com/sarimcheema7-bit/GAME-DEV/releases)
 
 1. Extract the whole zip (don't run the game from inside it).
